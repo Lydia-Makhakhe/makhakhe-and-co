@@ -1,0 +1,732 @@
+
+/* =========================================
+   FEATURED WORK
+========================================= */
+
+.featured-work-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 82px 0 68px;
+  background: var(--color-background);
+  color: var(--color-text);
+  scroll-margin-top: 100px;
+}
+
+.featured-work-section::before {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  opacity: 0.14;
+  background-image:
+    linear-gradient(var(--color-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+  background-size: 75px 75px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 20%,
+    black 75%,
+    transparent
+  );
+}
+
+.featured-work-section::after {
+  position: absolute;
+  z-index: -1;
+  top: 15%;
+  left: -300px;
+  width: 550px;
+  height: 550px;
+  content: '';
+  border-radius: 50%;
+  background: var(--color-champagne);
+  opacity: 0.035;
+  filter: blur(140px);
+  pointer-events: none;
+}
+
+.featured-work-container {
+  width: min(1180px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   SECTION INTRODUCTION
+========================================= */
+
+.featured-work-heading {
+  margin-bottom: 38px;
+}
+
+.featured-work-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 18px;
+  color: var(--color-champagne);
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+
+.featured-work-eyebrow-line {
+  width: 27px;
+  height: 1px;
+  background: var(--color-champagne);
+}
+
+.featured-work-heading-content {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.featured-work-heading-content h2 {
+  margin: 0;
+  font-size: clamp(40px, 5.3vw, 66px);
+  line-height: 1.02;
+  font-weight: 500;
+  letter-spacing: -3px;
+}
+
+.featured-work-heading-content h2 span {
+  color: var(--color-champagne);
+}
+
+.featured-work-heading-content p {
+  max-width: 470px;
+  margin: 15px 0 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.featured-work-heading-mark {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  padding-bottom: 5px;
+  color: var(--color-champagne);
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.9px;
+}
+
+/* =========================================
+   PROJECT DIRECTORY LABEL
+========================================= */
+
+.featured-work-directory-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 10px;
+  color: var(--color-muted);
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1.2px;
+}
+
+.featured-work-directory-heading span:last-child {
+  color: var(--color-champagne);
+}
+
+/* =========================================
+   CONVEYOR BELT
+========================================= */
+
+.featured-work-marquee {
+  position: relative;
+  width: 100vw;
+  margin-left: calc((100% - 100vw) / 2);
+  overflow: hidden;
+  padding: 9px 0 17px;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+}
+
+.featured-work-track {
+  display: flex;
+  width: max-content;
+  animation: featured-work-scroll 52s linear infinite;
+  will-change: transform;
+}
+
+.featured-work-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+.featured-work-marquee:hover .featured-work-track,
+.featured-work-marquee:focus-within .featured-work-track {
+  animation-play-state: paused;
+}
+
+@keyframes featured-work-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================
+   PROJECT CARDS
+========================================= */
+
+.featured-project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: clamp(280px, 29vw, 350px);
+  min-height: 370px;
+  overflow: hidden;
+  padding: 14px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.035),
+      transparent 45%
+    ),
+    var(--color-surface);
+
+  box-shadow:
+    0 14px 35px rgba(0, 0, 0, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.featured-project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 163, 115, 0.5);
+
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.17),
+    0 0 22px rgba(212, 163, 115, 0.04);
+}
+
+.featured-project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  min-height: 14px;
+  margin-bottom: 11px;
+}
+
+.featured-project-number {
+  color: var(--color-champagne);
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.8px;
+}
+
+.featured-project-category {
+  color: var(--color-muted);
+  font-family: 'Space Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 0.45px;
+  text-align: right;
+}
+
+/* =========================================
+   PROJECT PREVIEWS
+========================================= */
+
+.featured-project-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 155px;
+  overflow: hidden;
+
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+
+  background-color: var(--color-background);
+}
+
+.featured-project-art--digital-card {
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(212, 163, 115, 0.2),
+      transparent 65%
+    ),
+    linear-gradient(140deg, #34251f, #17191c);
+}
+
+.featured-project-art--mgp-investments {
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(212, 163, 115, 0.18),
+      transparent 50%
+    ),
+    linear-gradient(145deg, #30251c, #17191c);
+}
+
+.featured-project-art--makhakhe-electrics {
+  background:
+    radial-gradient(
+      circle at 30% 75%,
+      rgba(212, 163, 115, 0.17),
+      transparent 50%
+    ),
+    linear-gradient(145deg, #292b2b, #17191c);
+}
+
+.featured-project-art-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  background-image:
+    linear-gradient(
+      rgba(212, 163, 115, 0.13) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(212, 163, 115, 0.13) 1px,
+      transparent 1px
+    );
+  background-size: 25px 25px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 90%);
+}
+
+/* Show the entire screenshot instead of cropping it. */
+
+.featured-project-image {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 7px;
+
+  object-fit: contain;
+  object-position: center;
+
+  transition: transform 0.45s ease;
+}
+
+.featured-project-card:hover .featured-project-image {
+  transform: scale(1.015);
+}
+
+.featured-project-art-overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.015),
+    rgba(0, 0, 0, 0.07)
+  );
+}
+
+.featured-project-art-index {
+  position: absolute;
+  z-index: 3;
+  right: 10px;
+  bottom: 8px;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+}
+
+.featured-project-art-brand {
+  position: absolute;
+  z-index: 3;
+  top: 9px;
+  left: 10px;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: 'Space Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 0.9px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================
+   PROJECT INFORMATION
+========================================= */
+
+.featured-project-information {
+  padding: 14px 2px 13px;
+}
+
+.featured-project-client {
+  margin-bottom: 6px;
+  color: var(--color-champagne);
+  font-size: 9px;
+  letter-spacing: 0.35px;
+}
+
+.featured-project-information h3 {
+  margin: 0 0 7px;
+  color: var(--color-text);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.6px;
+}
+
+.featured-project-information p {
+  max-width: 320px;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+/* =========================================
+   PROJECT CARD FOOTER
+========================================= */
+
+.featured-project-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 11px;
+  border-top: 1px solid var(--color-border);
+}
+
+.featured-project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-muted);
+  font-family: 'Space Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 0.5px;
+}
+
+.featured-project-status-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-champagne);
+  box-shadow: 0 0 8px rgba(212, 163, 115, 0.4);
+}
+
+.featured-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 10px;
+  white-space: nowrap;
+
+  transition:
+    color 0.25s ease,
+    gap 0.25s ease;
+}
+
+.featured-project-link:hover {
+  gap: 9px;
+  color: var(--color-champagne);
+}
+
+.featured-project-upcoming {
+  color: var(--color-muted);
+  font-size: 9px;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+/* =========================================
+   MARQUEE FOOTER
+========================================= */
+
+.featured-work-marquee-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 1px;
+  padding: 0 2px;
+}
+
+.featured-work-motion-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-muted);
+  font-family: 'Space Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 0.7px;
+}
+
+.featured-work-motion-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-champagne);
+  box-shadow: 0 0 9px var(--color-champagne);
+  animation: featured-work-pulse 2s ease-in-out infinite;
+}
+
+@keyframes featured-work-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.featured-work-direction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-muted);
+  font-family: 'Space Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 0.7px;
+}
+
+/* =========================================
+   SECTION CLOSING
+========================================= */
+
+.featured-work-closing {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-top: 38px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.featured-work-closing-label {
+  color: var(--color-champagne);
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1.1px;
+}
+
+.featured-work-closing p {
+  max-width: 520px;
+  margin: 8px 0 0;
+  color: var(--color-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.featured-work-contact-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 9px;
+  padding: 11px 14px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 10px;
+  white-space: nowrap;
+
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background 0.25s ease;
+}
+
+.featured-work-contact-link:hover {
+  border-color: var(--color-champagne);
+  color: var(--color-champagne);
+  background: rgba(212, 163, 115, 0.045);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 750px) {
+  .featured-work-section {
+    padding: 70px 0 58px;
+  }
+
+  .featured-work-container {
+    width: min(100% - 36px, 1180px);
+  }
+
+  .featured-work-heading {
+    margin-bottom: 30px;
+  }
+
+  .featured-work-heading-content {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .featured-work-heading-content h2 {
+    font-size: clamp(40px, 8vw, 58px);
+    letter-spacing: -2.5px;
+  }
+
+  .featured-work-heading-content p {
+    max-width: 440px;
+    font-size: 12px;
+  }
+
+  .featured-work-heading-mark {
+    padding-bottom: 0;
+  }
+
+  .featured-project-card {
+    width: min(78vw, 330px);
+    min-height: 355px;
+  }
+
+  .featured-project-art {
+    height: 145px;
+  }
+
+  .featured-work-closing {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .featured-work-section {
+    padding: 62px 0 50px;
+  }
+
+  .featured-work-heading-content h2 {
+    font-size: 39px;
+  }
+
+  .featured-work-directory-heading {
+    font-size: 7px;
+  }
+
+  .featured-work-group {
+    gap: 12px;
+    padding-right: 12px;
+  }
+
+  .featured-project-card {
+    width: 82vw;
+    min-height: 350px;
+    padding: 12px;
+  }
+
+  .featured-project-art {
+    height: 140px;
+  }
+
+  .featured-project-information h3 {
+    font-size: 19px;
+  }
+
+  .featured-project-information p {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .featured-project-status {
+    font-size: 6.5px;
+  }
+
+  .featured-project-link {
+    font-size: 9px;
+  }
+
+  .featured-work-marquee-footer {
+    align-items: flex-start;
+  }
+
+  .featured-work-motion-hint,
+  .featured-work-direction {
+    font-size: 6.5px;
+  }
+
+  .featured-work-contact-link {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-work-track {
+    animation: none;
+  }
+
+  .featured-work-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .featured-work-group[aria-hidden='true'] {
+    display: none;
+  }
+
+  .featured-work-motion-dot {
+    animation: none;
+  }
+
+  .featured-project-card,
+  .featured-project-image,
+  .featured-project-link,
+  .featured-work-contact-link {
+    transition: none;
+  }
+}

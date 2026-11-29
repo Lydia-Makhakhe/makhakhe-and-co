@@ -6,6 +6,8 @@ import Footer from './components/layout/Footer';
 
 import Hero from './components/home/Hero';
 import Services from './components/home/Services';
+import FeaturedWork from './components/home/FeaturedWork';
+
 import About from './components/home/About';
 import Contact from './components/contact/Contact';
 
@@ -33,22 +35,19 @@ function App() {
               <main>
                 <Hero />
                 <Services />
+                <FeaturedWork />
               </main>
             }
           />
 
           <Route
             path="/about"
-            element={
-              <About />
-            }
+            element={<About />}
           />
 
           <Route
             path="/contact"
-            element={
-              <Contact />
-            }
+            element={<Contact />}
           />
 
           <Route

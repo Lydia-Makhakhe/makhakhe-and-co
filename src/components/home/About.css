@@ -879,7 +879,7 @@
 
 .about-project-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 15px;
 }
 
@@ -984,6 +984,8 @@
   font-size: 9px;
 }
 
+/* Project information */
+
 .project-card-content h4 {
   margin: 0 0 12px;
   font-size: 21px;
@@ -1018,6 +1020,75 @@
   border-radius: 50%;
   background: var(--color-champagne);
   box-shadow: 0 0 9px rgba(212, 163, 115, 0.45);
+}
+
+/* Live project treatment */
+
+.about-project-card-live {
+  border-color: rgba(212, 163, 115, 0.3);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(212, 163, 115, 0.055),
+      transparent 65%
+    ),
+    var(--color-surface);
+}
+
+.about-project-card-live:hover {
+  border-color: var(--color-champagne);
+}
+
+.project-live-indicator {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid rgba(212, 163, 115, 0.3);
+  border-radius: 3px;
+  background: rgba(18, 22, 26, 0.75);
+  color: var(--color-champagne);
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.project-live-indicator span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8BC49A;
+  box-shadow: 0 0 8px rgba(139, 196, 154, 0.65);
+}
+
+.project-view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-champagne);
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  text-decoration: none;
+  transition:
+    color 0.25s ease,
+    gap 0.25s ease;
+}
+
+.project-view-link:hover {
+  gap: 10px;
+  color: var(--color-text);
+}
+
+.project-view-link:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
 /* =========================================
@@ -1187,6 +1258,12 @@
    RESPONSIVE
 ========================================= */
 
+@media (max-width: 1100px) {
+  .about-project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1000px) {
   .identity-layout {
     gap: 40px;
@@ -1194,14 +1271,6 @@
 
   .identity-visual {
     height: 310px;
-  }
-
-  .about-project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .about-project-card:last-child {
-    grid-column: 1 / -1;
   }
 }
 
@@ -1412,7 +1481,8 @@
   .project-visual-symbol,
   .about-copy-email,
   .about-contact-link,
-  .identity-quality {
+  .identity-quality,
+  .project-view-link {
     transition: none;
   }
 }

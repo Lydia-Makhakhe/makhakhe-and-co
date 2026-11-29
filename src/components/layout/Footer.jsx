@@ -6,7 +6,7 @@ import './Footer.css';
 
 const footerLinks = [
   { label: 'Home', to: '/' },
-  { label: 'Services', to: "/#services" },
+  { label: 'Services', to: '/#services' },
   { label: 'Our Work', to: '/about#work' },
   { label: 'About Us', to: '/about' },
 ];
@@ -15,7 +15,7 @@ function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="site-footer" id="contact">
+    <footer className="site-footer" id="site-footer">
 
       {/* Transition from Services into the Footer */}
       <div
@@ -80,7 +80,7 @@ function Footer() {
                 to="/#services"
                 className="footer-contact-link"
               >
-                Explore our services
+                <span>Explore our services</span>
                 <ArrowUpRight size={16} strokeWidth={1.7} />
               </Link>
 
@@ -88,7 +88,7 @@ function Footer() {
                 to="/contact"
                 className="footer-contact-link footer-conversation-link"
               >
-                Start a conversation
+                <span>Start a conversation</span>
                 <ArrowUpRight size={16} strokeWidth={1.7} />
               </Link>
             </div>
@@ -120,7 +120,6 @@ function Footer() {
           <Link
             to="/#home"
             className="footer-back-to-top"
-            aria-label="Back to top"
           >
             Back to top
             <ArrowUp size={15} strokeWidth={1.7} />

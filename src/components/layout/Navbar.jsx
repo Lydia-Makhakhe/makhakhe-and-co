@@ -23,7 +23,7 @@ import './Navbar.css';
 const navigationLinks = [
   { label: 'Home', to: '/' },
   { label: 'Services', to: '/#services' },
-  { label: 'Our Work', to: '/about#work' },
+  { label: 'Our Work', to: '/#work' },
   { label: 'About', to: '/about' },
 ];
 
@@ -39,7 +39,6 @@ function Navbar() {
       <div className="navbar-container">
 
         {/* Brand */}
-
         <Link
           to="/"
           className="navbar-brand"
@@ -56,7 +55,6 @@ function Navbar() {
         </Link>
 
         {/* Desktop navigation */}
-
         <nav
           className="navbar-links"
           aria-label="Main navigation"
@@ -73,7 +71,6 @@ function Navbar() {
         </nav>
 
         {/* Desktop actions */}
-
         <div className="navbar-actions">
 
           <button
@@ -91,8 +88,9 @@ function Navbar() {
           </button>
 
           <Link
-            to="/#contact"
+            to="/contact"
             className="navbar-contact"
+            onClick={closeMenu}
           >
             <span>Start a project</span>
             <ArrowUpRight size={16} />
@@ -101,7 +99,6 @@ function Navbar() {
         </div>
 
         {/* Mobile actions: theme toggle + menu */}
-
         <div className="navbar-mobile-actions">
 
           <button
@@ -134,7 +131,6 @@ function Navbar() {
       </div>
 
       {/* Mobile navigation */}
-
       <AnimatePresence>
         {menuOpen && (
           <motion.nav
@@ -168,7 +164,7 @@ function Navbar() {
             <div className="mobile-menu-bottom">
 
               <Link
-                to="/#contact"
+                to="/contact"
                 className="mobile-menu-contact"
                 onClick={closeMenu}
               >
@@ -180,6 +176,7 @@ function Navbar() {
           </motion.nav>
         )}
       </AnimatePresence>
+
     </header>
   );
 }

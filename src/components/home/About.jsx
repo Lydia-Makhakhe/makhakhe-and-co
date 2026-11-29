@@ -14,6 +14,7 @@ import {
   HeartHandshake,
   Palette,
   Target,
+  IdCard,
 } from 'lucide-react';
 
 import './About.css';
@@ -92,27 +93,40 @@ const projects = [
     category: 'MOBILE APPLICATION',
     title: 'GreenVision Lesotho',
     description:
-      'Exploring accessible digital approaches to climate literacy and sustainable action.',
+      'An educational mobile experience exploring accessible approaches to climate literacy, environmental awareness and sustainable action in Lesotho.',
     status: 'Research & Development',
     code: 'GV / 001',
+    liveUrl: '',
   },
   {
     number: '02',
     category: 'WEB DEVELOPMENT',
     title: 'MGP Investments',
     description:
-      'A corporate digital experience focused on property development and investment.',
+      'A corporate digital experience designed to strengthen the online presence of a property development and investment business.',
     status: 'Website Development',
     code: 'MGP / 002',
+    liveUrl: '',
   },
   {
     number: '03',
     category: 'ENTREPRENEURSHIP',
     title: 'Mmaraka',
     description:
-      'Exploring a digital marketplace that connects businesses and customers in Lesotho.',
+      'Exploring a digital marketplace that brings businesses and customers together through a more accessible local discovery experience.',
     status: 'Concept Development',
     code: 'MM / 003',
+    liveUrl: '',
+  },
+  {
+    number: '04',
+    category: 'DIGITAL EXPERIENCE',
+    title: 'Digital Business Card',
+    description:
+      'A bespoke digital identity bringing together personal branding, entrepreneurial ventures and contact information in one elegant, accessible experience.',
+    status: 'Live Project',
+    code: 'DC / 004',
+    liveUrl: 'https://rct-digital-card.vercel.app/',
   },
 ];
 
@@ -238,7 +252,11 @@ function About() {
                 <div>
                   <span className="identity-label">BASED IN</span>
                   <p className="identity-location">
-                    <span className="lesotho-flag" role="img" aria-label="Lesotho flag">
+                    <span
+                      className="lesotho-flag"
+                      role="img"
+                      aria-label="Lesotho flag"
+                    >
                       🇱🇸
                     </span>
                     {profile.location}
@@ -337,7 +355,9 @@ function About() {
 
           <div className="profile-links-heading">
             <span>AVAILABLE CHANNELS</span>
-            <span>{String(availableLinks.length).padStart(2, '0')} ENTRIES</span>
+            <span>
+              {String(availableLinks.length).padStart(2, '0')} ENTRIES
+            </span>
           </div>
 
           <div className="profile-links-grid">
@@ -391,8 +411,10 @@ function About() {
         <div className="about-work-section" id="work">
           <div className="about-subheading">
             <div>
-              <span className="about-small-label">SELECTED EXPLORATIONS</span>
-              <h3>Ideas in progress.</h3>
+              <span className="about-small-label">
+                SELECTED WORK & EXPLORATIONS
+              </span>
+              <h3>Ideas taking shape.</h3>
             </div>
 
             <span className="about-section-index">WORK / 003</span>
@@ -400,19 +422,26 @@ function About() {
 
           <div className="about-work-intro">
             <p>
-              A growing collection of projects, experiments and ideas shaped
-              by curiosity.
+              A growing collection of digital experiences, technical projects
+              and ideas shaped by curiosity, creativity and purpose.
             </p>
 
-            <span>PROJECT DIRECTORY</span>
+            <span>PROJECT DIRECTORY · 04 ENTRIES</span>
           </div>
 
           <div className="about-project-grid">
             {projects.map((project) => (
-              <article className="about-project-card" key={project.number}>
+              <article
+                className={`about-project-card ${
+                  project.liveUrl ? 'about-project-card-live' : ''
+                }`}
+                key={project.number}
+              >
                 <div className="project-card-top">
                   <span className="project-code">{project.code}</span>
-                  <span className="project-category">{project.category}</span>
+                  <span className="project-category">
+                    {project.category}
+                  </span>
                 </div>
 
                 <div className="project-visual" aria-hidden="true">
@@ -430,11 +459,22 @@ function About() {
                     {project.number === '03' && (
                       <Network size={43} strokeWidth={0.8} />
                     )}
+
+                    {project.number === '04' && (
+                      <IdCard size={43} strokeWidth={0.8} />
+                    )}
                   </div>
 
                   <span className="project-visual-index">
                     {project.number}
                   </span>
+
+                  {project.liveUrl && (
+                    <span className="project-live-indicator">
+                      <span />
+                      LIVE
+                    </span>
+                  )}
                 </div>
 
                 <div className="project-card-content">
@@ -444,7 +484,21 @@ function About() {
 
                 <div className="about-project-bottom">
                   <span>{project.status}</span>
-                  <span className="project-status-dot" />
+
+                  {project.liveUrl ? (
+                    <a
+                      href={project.liveUrl}
+                      className="project-view-link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${project.title} live project`}
+                    >
+                      View project
+                      <ArrowUpRight size={15} />
+                    </a>
+                  ) : (
+                    <span className="project-status-dot" />
+                  )}
                 </div>
               </article>
             ))}
