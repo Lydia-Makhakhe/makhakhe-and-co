@@ -64,7 +64,6 @@ function ProjectCard({ project, duplicate = false }) {
           : `${project.title}, ${project.client}`
       }
     >
-      {/* Project label */}
       <div className="featured-project-top">
         <span className="featured-project-number">
           PROJECT / {project.number}
@@ -75,7 +74,6 @@ function ProjectCard({ project, duplicate = false }) {
         </span>
       </div>
 
-      {/* Project image */}
       <div
         className={`featured-project-art featured-project-art--${project.visualClass}`}
       >
@@ -103,7 +101,6 @@ function ProjectCard({ project, duplicate = false }) {
         </span>
       </div>
 
-      {/* Project details */}
       <div className="featured-project-information">
         <div className="featured-project-client">
           {project.client}
@@ -114,7 +111,6 @@ function ProjectCard({ project, duplicate = false }) {
         <p>{project.description}</p>
       </div>
 
-      {/* Project status and action */}
       <div className="featured-project-bottom">
         <span className="featured-project-status">
           <span className="featured-project-status-dot" />
@@ -130,8 +126,8 @@ function ProjectCard({ project, duplicate = false }) {
             tabIndex={duplicate ? -1 : undefined}
             aria-label={`View ${project.title} live project`}
           >
-            {project.action}
-            <ArrowUpRight size={15} />
+            {project.action || 'View project'}
+            <ArrowUpRight size={14} />
           </a>
         ) : (
           <span className="featured-project-upcoming">
@@ -146,7 +142,6 @@ function ProjectCard({ project, duplicate = false }) {
 function FeaturedWork() {
   const location = useLocation();
 
-  // Scroll to the section when navigating to /#work.
   useEffect(() => {
     if (location.pathname !== '/' || location.hash !== '#work') {
       return;
@@ -187,7 +182,7 @@ function FeaturedWork() {
             </div>
 
             <div className="featured-work-heading-mark">
-              <Sparkles size={18} strokeWidth={1.4} />
+              <Sparkles size={17} strokeWidth={1.4} />
               <span>MADE WITH PURPOSE</span>
             </div>
           </div>
@@ -246,7 +241,7 @@ function FeaturedWork() {
             </div>
 
             <span className="featured-work-direction">
-              RIGHT <ArrowUpRight size={12} /> LEFT
+              RIGHT <ArrowUpRight size={11} /> LEFT
             </span>
           </div>
 
@@ -271,7 +266,7 @@ function FeaturedWork() {
             className="featured-work-contact-link"
           >
             <span>Have a project in mind?</span>
-            <ArrowUpRight size={16} />
+            <ArrowUpRight size={15} />
           </Link>
         </div>
 

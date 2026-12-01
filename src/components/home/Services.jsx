@@ -96,6 +96,7 @@ const services = [
 
 const audiences = [
   {
+    number: '01',
     title: 'Hospitality & Events',
     description:
       'Digital experiences that help hospitality and event businesses present their offerings and connect with their audiences.',
@@ -103,6 +104,7 @@ const audiences = [
     icon: PartyPopper,
   },
   {
+    number: '02',
     title: 'Individuals & Hosts',
     description:
       'Thoughtful digital solutions for personal projects, independent professionals and people bringing new ideas to life.',
@@ -110,6 +112,7 @@ const audiences = [
     icon: Heart,
   },
   {
+    number: '03',
     title: 'Business Owners & Entrepreneurs',
     description:
       'Practical technology that helps businesses establish their digital presence, improve processes and grow with confidence.',
@@ -117,6 +120,7 @@ const audiences = [
     icon: Store,
   },
   {
+    number: '04',
     title: 'Companies & Organisations',
     description:
       'Purposeful software, systems and digital strategy for organisations with more complex operational needs.',
@@ -126,7 +130,7 @@ const audiences = [
 ];
 
 const revealTransition = {
-  duration: 0.8,
+  duration: 0.65,
   ease: [0.22, 1, 0.36, 1],
 };
 
@@ -138,20 +142,26 @@ function Services() {
 
   return (
     <section className="services-section" id="services">
+
+      {/* HERO TO SERVICES TRANSITION */}
       <div className="services-transition" aria-hidden="true">
         <span className="services-transition-line" />
         <span className="services-transition-light" />
       </div>
 
       <div className="services-container">
+
+        {/* =====================================
+            WHAT WE DO
+        ===================================== */}
+
         <div className="services-showcase">
 
-          {/* SECTION INTRODUCTION */}
           <motion.div
             className="services-heading"
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
+            viewport={{ once: true, amount: 0.3 }}
             transition={revealTransition}
           >
             <div className="services-eyebrow">
@@ -166,21 +176,24 @@ function Services() {
               </h2>
 
               <p>
-                We combine design, engineering and strategic thinking to
-                create digital solutions that serve real needs.
+                We combine design, engineering and strategic thinking
+                to create digital solutions that serve real needs.
               </p>
             </div>
           </motion.div>
 
-          {/* INTERACTIVE SERVICE EXPLORER */}
+          {/* SERVICE EXPLORER */}
           <motion.div
             className="service-explorer"
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ ...revealTransition, delay: 0.1 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ ...revealTransition, delay: 0.08 }}
           >
+
+            {/* SERVICE SELECTOR */}
             <div className="service-selector">
+
               <div className="service-selector-heading">
                 <span className="service-selector-label">
                   EXPLORE OUR SERVICES
@@ -208,7 +221,10 @@ function Services() {
                       id={`service-tab-${index}`}
                       aria-selected={isActive}
                       aria-controls="service-display"
-                      className={`service-option ${isActive ? 'active' : ''}`}
+                      tabIndex={isActive ? 0 : -1}
+                      className={`service-option ${
+                        isActive ? 'active' : ''
+                      }`}
                       onClick={() => setActiveService(index)}
                     >
                       <span className="service-option-top">
@@ -218,7 +234,7 @@ function Services() {
 
                         <ServiceIcon
                           className="service-option-icon"
-                          size={19}
+                          size={18}
                           strokeWidth={1.6}
                         />
                       </span>
@@ -229,8 +245,8 @@ function Services() {
                         </span>
 
                         <span className="service-option-action">
-                          {isActive ? 'EXPLORING' : 'EXPLORE'}
-                          <ArrowUpRight size={14} />
+                          {isActive ? 'SELECTED' : 'EXPLORE'}
+                          <ArrowUpRight size={13} />
                         </span>
                       </span>
 
@@ -242,8 +258,9 @@ function Services() {
 
               <div className="service-selector-footer">
                 <span className="service-selector-dot" />
-                <span>Select a service to discover what we do</span>
+                <span>Choose a service to explore</span>
               </div>
+
             </div>
 
             {/* SERVICE INFORMATION */}
@@ -258,11 +275,12 @@ function Services() {
                 <motion.div
                   key={selectedService.number}
                   className="service-display-content"
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 9 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.25, ease: 'easeOut' }}
+                  exit={{ opacity: 0, y: -7 }}
+                  transition={{ duration: 0.22, ease: 'easeOut' }}
                 >
+
                   <div className="service-display-top">
                     <span className="service-display-category">
                       {selectedService.category}
@@ -273,11 +291,13 @@ function Services() {
                     </span>
                   </div>
 
-                  <div className="service-display-icon">
-                    <SelectedIcon size={27} strokeWidth={1.5} />
-                  </div>
+                  <div className="service-display-title-row">
+                    <div className="service-display-icon">
+                      <SelectedIcon size={23} strokeWidth={1.5} />
+                    </div>
 
-                  <h3>{selectedService.title}</h3>
+                    <h3>{selectedService.title}</h3>
+                  </div>
 
                   <p className="service-display-description">
                     {selectedService.description}
@@ -286,6 +306,7 @@ function Services() {
                   <div className="service-display-divider" />
 
                   <div className="service-display-details">
+
                     <div className="service-capabilities">
                       <span className="service-detail-label">
                         WHAT WE OFFER
@@ -294,7 +315,7 @@ function Services() {
                       <ul>
                         {selectedService.capabilities.map((capability) => (
                           <li key={capability}>
-                            <Check size={15} />
+                            <Check size={14} />
                             <span>{capability}</span>
                           </li>
                         ))}
@@ -308,40 +329,70 @@ function Services() {
 
                       <p>{selectedService.outcome}</p>
                     </div>
+
                   </div>
 
-                  <div className="service-keywords">
-                    {selectedService.keywords.map((keyword) => (
-                      <span key={keyword}>{keyword}</span>
-                    ))}
+                  <div className="service-display-footer">
+
+                    <div className="service-keywords">
+                      {selectedService.keywords.map((keyword) => (
+                        <span key={keyword}>{keyword}</span>
+                      ))}
+                    </div>
+
+                    <Link
+                      className="service-display-cta"
+                      to="/contact"
+                    >
+                      <span>Discuss a project</span>
+                      <ArrowUpRight size={16} />
+                    </Link>
+
                   </div>
 
-                  <Link className="service-display-cta" to="/contact">
-                    <span>Discuss a project</span>
-                    <ArrowUpRight size={17} />
-                  </Link>
                 </motion.div>
               </AnimatePresence>
 
-              <div className="service-display-decoration" aria-hidden="true">
+              <div
+                className="service-display-decoration"
+                aria-hidden="true"
+              >
                 <span />
                 <span />
                 <span />
               </div>
+
             </div>
           </motion.div>
         </div>
 
-        {/* WHO WE WORK WITH */}
+        {/* =====================================
+            WHO WE WORK WITH
+        ===================================== */}
+
         <motion.div
           className="services-audience"
           id="who-we-serve"
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={revealTransition}
         >
+
+          {/* CONNECTING DIVIDER */}
+          <div className="audience-section-divider">
+            <span className="audience-divider-line" />
+
+            <span className="audience-divider-label">
+              WHO WE BUILD FOR
+            </span>
+
+            <span className="audience-divider-line" />
+          </div>
+
+          {/* AUDIENCE INTRODUCTION */}
           <div className="audience-heading">
+
             <div className="audience-heading-main">
               <div className="services-eyebrow">
                 <span className="services-eyebrow-line" />
@@ -359,51 +410,68 @@ function Services() {
               with an idea to organisations looking for their next
               technology partner.
             </p>
+
           </div>
 
+          {/* AUDIENCE CARDS */}
           <div className="audience-grid">
             {audiences.map((audience, index) => {
               const AudienceIcon = audience.icon;
 
               return (
-                <article
+                <motion.article
                   className={`audience-card audience-card-${index + 1}`}
                   key={audience.title}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    ...revealTransition,
+                    delay: index * 0.06,
+                  }}
                 >
+
                   <div className="audience-card-top">
+
                     <div className="audience-icon-wrap">
-                      <AudienceIcon size={24} strokeWidth={1.6} />
+                      <AudienceIcon
+                        size={21}
+                        strokeWidth={1.6}
+                      />
                     </div>
+
+                    <span className="audience-card-number">
+                      {audience.number}
+                    </span>
+
                   </div>
 
                   <div className="audience-card-content">
-                    <span className="audience-card-kicker">
-                      WHO WE SUPPORT
-                    </span>
 
                     <h4>{audience.title}</h4>
 
                     <p>{audience.description}</p>
+
                   </div>
 
                   <div className="audience-card-bottom">
-                    <div className="audience-card-examples">
-                      <span className="audience-examples-label">
-                        A FEW EXAMPLES
-                      </span>
+                    <span className="audience-examples-label">
+                      A FEW EXAMPLES
+                    </span>
 
-                      <span className="audience-examples-text">
-                        {audience.examples}
-                      </span>
-                    </div>
+                    <span className="audience-examples-text">
+                      {audience.examples}
+                    </span>
                   </div>
-                </article>
+
+                </motion.article>
               );
             })}
           </div>
 
-          {/* COMPACT BOTTOM CTA */}
+          {/* BOTTOM CTA */}
           <div className="services-bottom-cta">
+
             <div className="services-bottom-cta-content">
               <span className="services-bottom-cta-label">
                 HAVE SOMETHING IN MIND?
@@ -416,9 +484,11 @@ function Services() {
 
             <Link to="/contact">
               <span>Start a conversation</span>
-              <ArrowUpRight size={16} />
+              <ArrowUpRight size={15} />
             </Link>
+
           </div>
+
         </motion.div>
       </div>
     </section>
