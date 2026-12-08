@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AnimatePresence,
   motion,
@@ -80,21 +81,14 @@ const initialForm = {
 };
 
 const transitionVariants = {
-  initial: { opacity: 0, x: 12, filter: 'blur(3px)' },
+  initial: { opacity: 0 },
   animate: {
     opacity: 1,
-    x: 0,
-    filter: 'blur(0px)',
-    transition: {
-      duration: 0.32,
-      ease: [0.22, 1, 0.36, 1],
-    },
+    transition: { duration: 0.22, ease: 'easeOut' },
   },
   exit: {
     opacity: 0,
-    x: -10,
-    filter: 'blur(2px)',
-    transition: { duration: 0.16, ease: 'easeInOut' },
+    transition: { duration: 0.12, ease: 'easeOut' },
   },
 };
 
@@ -232,40 +226,66 @@ function Contact() {
     setSubmitting(true);
     setSubmissionError('');
 
-    const enquiryReference = `MC-${crypto.randomUUID()
-      .replaceAll('-', '')
-      .slice(0, 8)
-      .toUpperCase()}`;
-
-    const enquiry = {
-      reference: enquiryReference,
-      reason: form.reason,
-      service_interests: form.serviceInterests,
-      project_description: form.description.trim(),
-      project_link: form.projectLink.trim() || null,
-      full_name: form.fullName.trim(),
-      email: form.email.trim().toLowerCase(),
-      organisation: form.organisation.trim() || null,
-      phone: form.phone.trim() || null,
-      contact_method: form.contactMethod,
-      timeline: form.timeline || null,
-    };
-
     try {
+      // Generate a unique enquiry reference.
+      const enquiryReference = `MC-${crypto.randomUUID()
+        .replaceAll('-', '')
+        .slice(0, 8)
+        .toUpperCase()}`;
+
+      // Prepare the enquiry data for Supabase.
+      const enquiry = {
+        reference: enquiryReference,
+        reason: form.reason,
+        service_interests: form.serviceInterests,
+        project_description: form.description.trim(),
+        project_link: form.projectLink.trim() || null,
+        full_name: form.fullName.trim(),
+        email: form.email.trim().toLowerCase(),
+        organisation: form.organisation.trim() || null,
+        phone: form.phone.trim() || null,
+        contact_method: form.contactMethod,
+        timeline: form.timeline || null,
+      };
+
+      // Submit the enquiry to the Supabase database.
       const { error } = await supabase
         .from('enquiries')
         .insert(enquiry);
 
-      if (error) throw error;
+      // Log detailed Supabase errors for debugging.
+      if (error) {
+        console.error('Supabase insert error:', {
+          message: error.message,
+          details: error.details,
+          hint: error.hint,
+          code: error.code,
+          status: error.status,
+        });
 
+        throw error;
+      }
+
+      // Display the success screen only after a successful insert.
       setReference(enquiryReference);
       setStep(5);
-    } catch (error) {
-      console.error('Enquiry submission failed:', error);
 
+    } catch (error) {
+      // Log all available error information.
+      console.error('Enquiry submission failed:', {
+        name: error?.name,
+        message: error?.message,
+        code: error?.code,
+        details: error?.details,
+        hint: error?.hint,
+        status: error?.status,
+      });
+
+      // Keep the technical error away from website visitors.
       setSubmissionError(
         'We could not submit your enquiry just now. Please try again. Your information has not been confirmed as received.'
       );
+
     } finally {
       setSubmitting(false);
     }
@@ -336,13 +356,12 @@ function Contact() {
                 const selected = form.serviceInterests.includes(service);
 
                 return (
-                  <motion.button
+                  <button
                     type="button"
                     key={service}
                     className={`brief-service-option ${selected ? 'selected' : ''}`}
                     onClick={() => toggleService(service)}
                     aria-pressed={selected}
-                    whileTap={reduceMotion ? {} : { scale: 0.985 }}
                   >
                     <span className="brief-service-index">
                       0{index + 1}
@@ -353,7 +372,7 @@ function Contact() {
                     <span className="brief-choice-indicator">
                       {selected && <Check size={13} />}
                     </span>
-                  </motion.button>
+                  </button>
                 );
               })}
             </div>
@@ -671,20 +690,15 @@ function Contact() {
       <main className="contact-page">
         <motion.section
           className="contact-shell contact-success glass-panel"
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.5 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: reduceMotion ? 0 : 0.3 }}
         >
           <motion.div
             className="brief-success-icon"
-            initial={{ scale: reduceMotion ? 1 : 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{
-              delay: reduceMotion ? 0 : 0.12,
-              type: 'spring',
-              stiffness: 180,
-              damping: 14,
-            }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: reduceMotion ? 0 : 0.25 }}
           >
             <CheckCircle2 size={32} strokeWidth={1.4} />
           </motion.div>
@@ -708,9 +722,9 @@ function Contact() {
             <strong>{reference}</strong>
           </div>
 
-          <a href="/" className="brief-home-link">
-            Return to homepage <ArrowRight size={15} />
-          </a>
+          <Link to="/" className="brief-home-link">
+            <ArrowLeft size={15} /> Back to homepage
+          </Link>
         </motion.section>
       </main>
     );
@@ -722,11 +736,23 @@ function Contact() {
       <div className="contact-background-glow contact-glow-two" />
 
       <section className="contact-shell">
+        <div className="contact-topbar">
+          <Link to="/" className="contact-home-back">
+            <ArrowLeft size={15} />
+            <span>Back to home</span>
+          </Link>
+
+          <span className="contact-topbar-label">
+            <span className="contact-topbar-dot" />
+            PROJECT ENQUIRY
+          </span>
+        </div>
+
         <motion.header
           className="contact-heading"
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.5 }}
+          initial={false}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.2 }}
         >
           <span className="brief-eyebrow">
             MAKHAKHE & CO. <span className="brief-heading-divider">/</span> LET'S BEGIN
@@ -742,16 +768,17 @@ function Contact() {
             A project, a challenge, or an idea taking shape.
             Let's start with a conversation.
           </p>
+          <div className="contact-heading-meta">
+            <span className="contact-heading-meta-line" />
+            <span>DESIGN · SYSTEMS · TECHNOLOGY</span>
+          </div>
         </motion.header>
 
         <motion.div
           className="brief-panel glass-panel"
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: reduceMotion ? 0 : 0.55,
-            delay: reduceMotion ? 0 : 0.08,
-          }}
+          initial={false}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.2 }}
         >
           <div className="brief-progress-top">
             <div className="brief-progress-copy">
@@ -776,32 +803,14 @@ function Contact() {
             aria-valuemax="100"
             aria-valuenow={progress}
           >
-            <motion.span
-              initial={false}
-              animate={{ width: `${progress}%` }}
-              transition={
-                reduceMotion
-                  ? { duration: 0 }
-                  : {
-                      type: 'spring',
-                      stiffness: 75,
-                      damping: 18,
-                      mass: 0.8,
-                    }
-              }
-            />
+            <span style={{ width: `${progress}%` }} />
           </div>
 
           <div className="brief-progress-status">
             <span>{steps[step].label}</span>
-            <motion.span
-              key={step}
-              initial={{ opacity: 0, y: reduceMotion ? 0 : 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.25 }}
-            >
+            <span>
               {Math.round(progress)}% complete
-            </motion.span>
+            </span>
           </div>
 
           <form onSubmit={submitEnquiry} noValidate>
@@ -869,9 +878,9 @@ function Contact() {
 
         <motion.div
           className="contact-reassurance"
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
-          transition={{ delay: reduceMotion ? 0 : 0.3, duration: 0.4 }}
+          transition={{ duration: 0.2 }}
         >
           <span className="contact-reassurance-dot" />
           <span>

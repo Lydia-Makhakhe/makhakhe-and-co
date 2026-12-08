@@ -1,4 +1,3 @@
-
 import {
   ArrowUpRight,
   Network,
@@ -6,7 +5,6 @@ import {
   Mail,
   Camera,
   Globe,
-  BriefcaseBusiness,
   FileText,
   MessageCircle,
   Copy,
@@ -14,8 +12,10 @@ import {
   HeartHandshake,
   Palette,
   Target,
-  IdCard,
+  BriefcaseBusiness,
 } from 'lucide-react';
+
+import { Link, useNavigate } from 'react-router-dom';
 
 import './About.css';
 
@@ -31,7 +31,7 @@ const profile = {
   website: '',
   instagram: '',
   whatsapp: '',
-  projects: '#work',
+  projects: '/#work',
 };
 
 const profileLinks = [
@@ -60,8 +60,8 @@ const profileLinks = [
     icon: Mail,
   },
   {
-    label: 'Projects',
-    description: 'Selected work and explorations',
+    label: 'Featured Projects',
+    description: 'Explore selected work',
     href: profile.projects,
     icon: BriefcaseBusiness,
   },
@@ -87,74 +87,50 @@ const profileLinks = [
   },
 ];
 
-const projects = [
-  {
-    number: '01',
-    category: 'MOBILE APPLICATION',
-    title: 'GreenVision Lesotho',
-    description:
-      'An educational mobile experience exploring accessible approaches to climate literacy, environmental awareness and sustainable action in Lesotho.',
-    status: 'Research & Development',
-    code: 'GV / 001',
-    liveUrl: '',
-  },
-  {
-    number: '02',
-    category: 'WEB DEVELOPMENT',
-    title: 'MGP Investments',
-    description:
-      'A corporate digital experience designed to strengthen the online presence of a property development and investment business.',
-    status: 'Website Development',
-    code: 'MGP / 002',
-    liveUrl: '',
-  },
-  {
-    number: '03',
-    category: 'ENTREPRENEURSHIP',
-    title: 'Mmaraka',
-    description:
-      'Exploring a digital marketplace that brings businesses and customers together through a more accessible local discovery experience.',
-    status: 'Concept Development',
-    code: 'MM / 003',
-    liveUrl: '',
-  },
-  {
-    number: '04',
-    category: 'DIGITAL EXPERIENCE',
-    title: 'Digital Business Card',
-    description:
-      'A bespoke digital identity bringing together personal branding, entrepreneurial ventures and contact information in one elegant, accessible experience.',
-    status: 'Live Project',
-    code: 'DC / 004',
-    liveUrl: 'https://rct-digital-card.vercel.app/',
-  },
-];
-
 const qualities = [
   {
     title: 'Creative thinking',
-    description: 'Bringing imagination and fresh perspectives to ideas.',
+    description: 'Fresh perspectives and imaginative problem-solving.',
     icon: Palette,
   },
   {
     title: 'Technical craft',
-    description: 'Turning complex problems into thoughtful digital solutions.',
+    description: 'Building thoughtful, reliable digital experiences.',
     icon: Lightbulb,
   },
   {
     title: 'Human-centred',
-    description: 'Keeping people, context and real needs at the heart of design.',
+    description: 'Keeping people and their needs at the centre.',
     icon: HeartHandshake,
   },
   {
-    title: 'Results-driven',
-    description: 'Moving from ideas to purposeful, practical outcomes.',
+    title: 'Purpose-driven',
+    description: 'Turning ideas into practical outcomes.',
     icon: Target,
   },
 ];
 
 function About() {
+  const navigate = useNavigate();
+
   const availableLinks = profileLinks.filter((link) => link.href);
+
+  // Ensure the Contact page opens at the very top.
+  const handleContactNavigation = () => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    });
+
+    navigate('/contact');
+
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    });
+  };
 
   const copyEmail = async () => {
     if (!profile.email) return;
@@ -174,7 +150,7 @@ function About() {
 
       <div className="about-container">
         {/* PAGE INTRODUCTION */}
-        <div className="about-heading">
+        <header className="about-heading">
           <div className="about-eyebrow">
             <span className="about-eyebrow-line" />
             <span>PERSONAL DIGITAL PROFILE</span>
@@ -182,20 +158,18 @@ function About() {
 
           <div className="about-heading-content">
             <h2>
-              Beyond the
-              <span> interface.</span>
+              Beyond the <span>interface.</span>
             </h2>
 
             <p>
-              The person, perspectives and ideas behind the work.
+              A little about the person behind the work.
             </p>
           </div>
-        </div>
+        </header>
 
-        {/* IDENTITY EXPERIENCE */}
+        {/* IDENTITY */}
         <div className="identity-layout">
-          {/* DIGITAL IDENTITY CARD */}
-          <div className="identity-card">
+          <article className="identity-card">
             <div className="identity-card-glare" aria-hidden="true" />
 
             <div className="identity-card-top">
@@ -226,7 +200,7 @@ function About() {
 
               <img
                 src={profile.portrait}
-                alt="Portrait of Tleleng Makhakhe"
+                alt={`Portrait of ${profile.name}`}
                 className="identity-portrait"
                 onError={(event) => {
                   event.currentTarget.style.display = 'none';
@@ -269,13 +243,11 @@ function About() {
               <span>TECHNOLOGY · CREATIVITY · PURPOSE</span>
               <span className="identity-card-symbol">M&CO.</span>
             </div>
-          </div>
+          </article>
 
           {/* INTRODUCTION */}
           <div className="identity-introduction">
-            <div className="introduction-topline">
-              <span className="about-small-label">A LITTLE ABOUT ME</span>
-            </div>
+            <span className="about-small-label">A LITTLE ABOUT ME</span>
 
             <h3>
               Engineering with purpose.
@@ -283,25 +255,16 @@ function About() {
             </h3>
 
             <p>
-              I'm a Software Engineer who enjoys working where technology,
-              creativity and human experience meet. I like exploring how
-              thoughtful design and solid engineering can turn complex ideas
-              into digital experiences that feel intuitive, useful and
-              meaningful.
+              I'm a Software Engineer interested in the space where
+              technology, creativity and human experience meet. I enjoy
+              turning ideas and complex problems into digital experiences
+              that are useful, intuitive and thoughtfully built.
             </p>
 
             <p>
-              I approach problems with curiosity, think beyond the obvious
-              solution and pay attention to the people who will use what I
-              create. From shaping an idea to building and refining the
-              finished experience, I value both the craft behind the work
-              and the difference it makes in practice.
-            </p>
-
-            <p>
-              For me, good technology is not simply about making something
-              work. It is about making it work well, for the right reasons,
-              and with a result that matters.
+              My approach combines curiosity, considered design and
+              practical engineering. I care about how things work, how
+              people experience them and the value they create.
             </p>
 
             <div className="identity-qualities">
@@ -311,7 +274,7 @@ function About() {
                 return (
                   <div className="identity-quality" key={quality.title}>
                     <div className="quality-icon">
-                      <Icon size={18} strokeWidth={1.6} />
+                      <Icon size={17} strokeWidth={1.7} />
                     </div>
 
                     <div className="quality-copy">
@@ -333,17 +296,11 @@ function About() {
                 Copy email address
               </button>
             )}
-
-            <div className="introduction-decoration" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </div>
           </div>
         </div>
 
         {/* DIGITAL CONNECTIONS */}
-        <div className="profile-links-section">
+        <section className="profile-links-section">
           <div className="about-subheading">
             <div>
               <span className="about-small-label">DIGITAL CONNECTIONS</span>
@@ -360,153 +317,73 @@ function About() {
             </span>
           </div>
 
-          <div className="profile-links-grid">
-            {availableLinks.map((link) => {
-              const Icon = link.icon;
-              const isInternal = link.href.startsWith('#');
-              const isEmail = link.href.startsWith('mailto:');
-              const isCV = link.label === 'Curriculum Vitae';
+          {availableLinks.length > 0 ? (
+            <div className="profile-links-grid">
+              {availableLinks.map((link) => {
+                const Icon = link.icon;
+                const isFeaturedProjects =
+                  link.label === 'Featured Projects';
+                const isCV = link.label === 'Curriculum Vitae';
+                const isEmail = link.href.startsWith('mailto:');
 
-              return (
-                <a
-                  href={link.href}
-                  key={link.label}
-                  className="profile-link-card"
-                  target={
-                    isInternal || isEmail || isCV ? undefined : '_blank'
-                  }
-                  rel={
-                    isInternal || isEmail || isCV
-                      ? undefined
-                      : 'noopener noreferrer'
-                  }
-                  download={isCV ? true : undefined}
-                >
-                  <div className="profile-link-icon">
-                    <Icon size={19} strokeWidth={1.6} />
-                  </div>
+                const cardContent = (
+                  <>
+                    <div className="profile-link-icon">
+                      <Icon size={18} strokeWidth={1.7} />
+                    </div>
 
-                  <div className="profile-link-information">
-                    <h4>{link.label}</h4>
-                    <p>{link.description}</p>
-                  </div>
+                    <div className="profile-link-information">
+                      <h4>{link.label}</h4>
+                      <p>{link.description}</p>
+                    </div>
 
-                  <div className="profile-link-action">
-                    <ArrowUpRight size={17} strokeWidth={1.6} />
-                  </div>
-                </a>
-              );
-            })}
-          </div>
+                    <div className="profile-link-action">
+                      <ArrowUpRight size={16} strokeWidth={1.7} />
+                    </div>
+                  </>
+                );
 
-          {availableLinks.length === 0 && (
+                if (isFeaturedProjects) {
+                  return (
+                    <Link
+                      to={link.href}
+                      key={link.label}
+                      className="profile-link-card"
+                    >
+                      {cardContent}
+                    </Link>
+                  );
+                }
+
+                return (
+                  <a
+                    href={link.href}
+                    key={link.label}
+                    className="profile-link-card"
+                    target={
+                      isEmail || isCV ? undefined : '_blank'
+                    }
+                    rel={
+                      isEmail || isCV
+                        ? undefined
+                        : 'noopener noreferrer'
+                    }
+                    download={isCV ? true : undefined}
+                  >
+                    {cardContent}
+                  </a>
+                );
+              })}
+            </div>
+          ) : (
             <p className="profile-links-placeholder">
-              Your digital directory will appear here once your profile links
-              have been configured.
+              Digital connections will appear here soon.
             </p>
           )}
-        </div>
-
-        {/* SELECTED WORK */}
-        <div className="about-work-section" id="work">
-          <div className="about-subheading">
-            <div>
-              <span className="about-small-label">
-                SELECTED WORK & EXPLORATIONS
-              </span>
-              <h3>Ideas taking shape.</h3>
-            </div>
-
-            <span className="about-section-index">WORK / 003</span>
-          </div>
-
-          <div className="about-work-intro">
-            <p>
-              A growing collection of digital experiences, technical projects
-              and ideas shaped by curiosity, creativity and purpose.
-            </p>
-
-            <span>PROJECT DIRECTORY · 04 ENTRIES</span>
-          </div>
-
-          <div className="about-project-grid">
-            {projects.map((project) => (
-              <article
-                className={`about-project-card ${
-                  project.liveUrl ? 'about-project-card-live' : ''
-                }`}
-                key={project.number}
-              >
-                <div className="project-card-top">
-                  <span className="project-code">{project.code}</span>
-                  <span className="project-category">
-                    {project.category}
-                  </span>
-                </div>
-
-                <div className="project-visual" aria-hidden="true">
-                  <div className="project-visual-grid" />
-
-                  <div className="project-visual-symbol">
-                    {project.number === '01' && (
-                      <Globe size={43} strokeWidth={0.8} />
-                    )}
-
-                    {project.number === '02' && (
-                      <BriefcaseBusiness size={43} strokeWidth={0.8} />
-                    )}
-
-                    {project.number === '03' && (
-                      <Network size={43} strokeWidth={0.8} />
-                    )}
-
-                    {project.number === '04' && (
-                      <IdCard size={43} strokeWidth={0.8} />
-                    )}
-                  </div>
-
-                  <span className="project-visual-index">
-                    {project.number}
-                  </span>
-
-                  {project.liveUrl && (
-                    <span className="project-live-indicator">
-                      <span />
-                      LIVE
-                    </span>
-                  )}
-                </div>
-
-                <div className="project-card-content">
-                  <h4>{project.title}</h4>
-                  <p>{project.description}</p>
-                </div>
-
-                <div className="about-project-bottom">
-                  <span>{project.status}</span>
-
-                  {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      className="project-view-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${project.title} live project`}
-                    >
-                      View project
-                      <ArrowUpRight size={15} />
-                    </a>
-                  ) : (
-                    <span className="project-status-dot" />
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
+        </section>
 
         {/* CONTACT */}
-        <div className="about-contact">
+        <section className="about-contact" id="contact">
           <div className="contact-decoration" aria-hidden="true">
             <span />
             <span />
@@ -517,8 +394,7 @@ function About() {
             <span className="about-small-label">THE NEXT CONNECTION</span>
 
             <h3>
-              Let's make
-              <span> something meaningful.</span>
+              Let's make <span>something meaningful.</span>
             </h3>
 
             <p>
@@ -527,19 +403,20 @@ function About() {
             </p>
           </div>
 
-          <a
-            href={profile.email ? `mailto:${profile.email}` : '#contact'}
+          <button
+            type="button"
             className="about-contact-link"
+            onClick={handleContactNavigation}
           >
             Get in touch
-            <ArrowUpRight size={18} />
-          </a>
-        </div>
+            <ArrowUpRight size={17} />
+          </button>
+        </section>
 
-        <div className="about-page-footer">
+        <footer className="about-page-footer">
           <span>MAKHAKHE & CO.</span>
           <span>LESOTHO · SOUTHERN AFRICA</span>
-        </div>
+        </footer>
       </div>
     </section>
   );

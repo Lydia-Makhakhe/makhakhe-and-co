@@ -18,11 +18,12 @@ const featuredProjects = [
     description:
       'A bespoke digital identity bringing together personal branding, two entrepreneurial ventures and contact details in one elegant experience.',
     image: '/images/projects/digital-card-preview.jpeg',
-    imageAlt: 'Digital business card designed for Hair Happens and Kate Collections',
+    imageAlt:
+      'Digital business card designed for Hair Happens and Kate Collections',
     visualClass: 'digital-card',
     status: 'LIVE PROJECT',
     url: 'https://rct-digital-card.vercel.app/',
-    action: 'View live project',
+    action: 'Explore project',
   },
   {
     number: '02',
@@ -34,9 +35,9 @@ const featuredProjects = [
     image: '/images/projects/mgp-investments-preview.jpeg',
     imageAlt: 'MGP Investments website preview',
     visualClass: 'mgp-investments',
-    status: 'FEATURED PROJECT',
+    status: 'LIVE PROJECT',
     url: 'https://mgp-investments.netlify.app/',
-    action: '',
+    action: 'Explore project',
   },
   {
     number: '03',
@@ -48,92 +49,84 @@ const featuredProjects = [
     image: '/images/projects/makhakhe-electrics-preview.png',
     imageAlt: 'Makhakhe Electrics website preview',
     visualClass: 'makhakhe-electrics',
-    status: 'FEATURED PROJECT',
+    status: 'LIVE PROJECT',
     url: 'https://makhakhe-electrics.netlify.app/',
-    action: '',
+    action: 'Explore project',
   },
 ];
 
-function ProjectCard({ project, duplicate = false }) {
+function ProjectCard({ project }) {
   return (
     <article
-      className="featured-project-card"
-      aria-label={
-        duplicate
-          ? undefined
-          : `${project.title}, ${project.client}`
-      }
+      className={`featured-project-card featured-project-card--${project.visualClass}`}
     >
-      <div className="featured-project-top">
-        <span className="featured-project-number">
-          PROJECT / {project.number}
-        </span>
-
-        <span className="featured-project-category">
-          {project.category}
-        </span>
-      </div>
-
-      <div
-        className={`featured-project-art featured-project-art--${project.visualClass}`}
+      <a
+        href={project.url}
+        className="featured-project-visual-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Explore ${project.title} live project`}
       >
-        <div className="featured-project-art-grid" />
+        <div className="featured-project-visual">
+          <div className="featured-project-visual-background" />
 
-        <img
-          src={project.image}
-          alt={duplicate ? '' : project.imageAlt}
-          className="featured-project-image"
-          loading="lazy"
-          draggable="false"
-          onError={(event) => {
-            event.currentTarget.style.display = 'none';
-          }}
-        />
+          <img
+            src={project.image}
+            alt={project.imageAlt}
+            className="featured-project-image"
+            loading="lazy"
+            draggable="false"
+            onError={(event) => {
+              event.currentTarget.style.display = 'none';
+            }}
+          />
 
-        <div className="featured-project-art-overlay" />
+          <div className="featured-project-image-overlay" />
 
-        <span className="featured-project-art-index">
-          {project.number}
-        </span>
+          <div className="featured-project-visual-top">
+            <span className="featured-project-index">
+              {project.number}
+            </span>
 
-        <span className="featured-project-art-brand">
-          MAKHAKHE & CO.
-        </span>
-      </div>
+            <span className="featured-project-live">
+              <span />
+              {project.status}
+            </span>
+          </div>
+
+          <span className="featured-project-visual-action">
+            <ArrowUpRight size={19} strokeWidth={1.6} />
+          </span>
+        </div>
+      </a>
 
       <div className="featured-project-information">
-        <div className="featured-project-client">
-          {project.client}
+        <div className="featured-project-meta">
+          <span className="featured-project-category">
+            {project.category}
+          </span>
+
+          <span className="featured-project-client">
+            {project.client}
+          </span>
         </div>
 
-        <h3>{project.title}</h3>
+        <div className="featured-project-title-row">
+          <h3>{project.title}</h3>
 
-        <p>{project.description}</p>
-      </div>
-
-      <div className="featured-project-bottom">
-        <span className="featured-project-status">
-          <span className="featured-project-status-dot" />
-          {project.status}
-        </span>
-
-        {project.url ? (
           <a
             href={project.url}
-            className="featured-project-link"
+            className="featured-project-text-link"
             target="_blank"
             rel="noopener noreferrer"
-            tabIndex={duplicate ? -1 : undefined}
-            aria-label={`View ${project.title} live project`}
+            aria-label={`Explore ${project.title}`}
           >
-            {project.action || 'View project'}
-            <ArrowUpRight size={14} />
+            <span>{project.action}</span>
+            <ArrowUpRight size={15} />
           </a>
-        ) : (
-          <span className="featured-project-upcoming">
-            Case study coming soon
-          </span>
-        )}
+        </div>
+
+        <p>{project.description}</p>
       </div>
     </article>
   );
@@ -143,7 +136,10 @@ function FeaturedWork() {
   const location = useLocation();
 
   useEffect(() => {
-    if (location.pathname !== '/' || location.hash !== '#work') {
+    if (
+      location.pathname !== '/' ||
+      location.hash !== '#work'
+    ) {
       return;
     }
 
@@ -158,10 +154,18 @@ function FeaturedWork() {
   }, [location.pathname, location.hash]);
 
   return (
-    <section className="featured-work-section" id="work">
+    <section
+      className="featured-work-section"
+      id="work"
+    >
+      <div className="featured-work-transition">
+        <span />
+      </div>
+
       <div className="featured-work-container">
 
         {/* SECTION INTRODUCTION */}
+
         <div className="featured-work-heading">
           <div className="featured-work-eyebrow">
             <span className="featured-work-eyebrow-line" />
@@ -169,95 +173,64 @@ function FeaturedWork() {
           </div>
 
           <div className="featured-work-heading-content">
-            <div>
+            <div className="featured-work-heading-copy">
               <h2>
                 Ideas made
                 <span> tangible.</span>
               </h2>
 
               <p>
-                A look at some of the digital experiences, platforms
-                and solutions we've been bringing to life.
+                Every project starts with an idea. Here's a look
+                at some of the digital experiences, platforms
+                and solutions we've brought to life.
               </p>
             </div>
 
             <div className="featured-work-heading-mark">
               <Sparkles size={17} strokeWidth={1.4} />
-              <span>MADE WITH PURPOSE</span>
+              <span>DESIGNED WITH INTENTION. BUILT WITH PURPOSE.</span>
             </div>
           </div>
         </div>
 
-        {/* FEATURED PROJECTS */}
-        <div className="featured-work-directory">
+        {/* PROJECT COLLECTION */}
 
+        <div className="featured-work-directory">
           <div className="featured-work-directory-heading">
-            <span>FEATURED PROJECTS</span>
+            <span>THE PROJECT COLLECTION</span>
 
             <span>
-              {String(featuredProjects.length).padStart(2, '0')} SELECTED
+              {String(featuredProjects.length).padStart(2, '0')} PROJECTS
             </span>
           </div>
 
-          <div
-            className="featured-work-marquee"
-            role="region"
-            aria-label="Featured projects"
-          >
-            <div className="featured-work-track">
-
-              {/* ORIGINAL PROJECT SET */}
-              <div className="featured-work-group">
-                {featuredProjects.map((project) => (
-                  <ProjectCard
-                    key={project.number}
-                    project={project}
-                  />
-                ))}
-              </div>
-
-              {/* DUPLICATE SET FOR CONTINUOUS MOVEMENT */}
-              <div
-                className="featured-work-group"
-                aria-hidden="true"
-              >
-                {featuredProjects.map((project) => (
-                  <ProjectCard
-                    key={`duplicate-${project.number}`}
-                    project={project}
-                    duplicate
-                  />
-                ))}
-              </div>
-
-            </div>
+          <div className="featured-work-grid">
+            {featuredProjects.map((project) => (
+              <ProjectCard
+                key={project.number}
+                project={project}
+              />
+            ))}
           </div>
-
-          {/* MARQUEE FOOTER */}
-          <div className="featured-work-marquee-footer">
-            <div className="featured-work-motion-hint">
-              <span className="featured-work-motion-dot" />
-              <span>EXPLORE SELECTED WORK</span>
-            </div>
-
-            <span className="featured-work-direction">
-              RIGHT <ArrowUpRight size={11} /> LEFT
-            </span>
-          </div>
-
         </div>
 
-        {/* SECTION CLOSING */}
-        <div className="featured-work-closing">
-          <div className="featured-work-closing-copy">
-            <span className="featured-work-closing-label">
-              A GROWING BODY OF WORK
+        {/* CONNECTED CALL TO ACTION */}
+
+        <div className="featured-work-cta">
+          <div className="featured-work-cta-content">
+            <span className="featured-work-cta-label">
+              WHAT'S NEXT?
             </span>
 
+            <h3>
+              Have an idea?
+              <span> Let's bring it to life.</span>
+            </h3>
+
             <p>
-              A selection of projects we've had the opportunity to shape.
-              More ideas, collaborations and digital experiences are in
-              progress.
+              Whether you're starting with a clear vision or
+              just exploring possibilities, let's build something
+              meaningful together.
             </p>
           </div>
 
@@ -265,8 +238,8 @@ function FeaturedWork() {
             to="/contact"
             className="featured-work-contact-link"
           >
-            <span>Have a project in mind?</span>
-            <ArrowUpRight size={15} />
+            <span>Start a project</span>
+            <ArrowUpRight size={17} />
           </Link>
         </div>
 

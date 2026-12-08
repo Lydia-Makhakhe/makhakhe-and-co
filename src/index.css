@@ -1,11 +1,30 @@
 
+/* =========================================
+   MAKHAKHE & CO.
+   GLOBAL DESIGN SYSTEM
+========================================= */
+
+/* =========================================
+   FONT IMPORTS
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+
+/* =========================================
+   DARK THEME
+   ILLUMINATED GRAPHITE
+========================================= */
+
 :root {
   color-scheme: dark;
 
-  --color-hero-secondary: #D1D2D3;
+  /* COLOUR SYSTEM */
+
   --color-background: #12161A;
   --color-surface: #1B2025;
   --color-surface-raised: #252B31;
+  --color-surface-soft: #20262C;
 
   --color-white: #F8F9FA;
   --color-text: #F8F9FA;
@@ -13,47 +32,373 @@
   --color-text-muted: var(--color-muted);
 
   --color-border: rgba(248, 249, 250, 0.12);
+  --color-border-strong: rgba(248, 249, 250, 0.20);
+
+  --color-surface-highlight: rgba(255, 255, 255, 0.055);
+  --color-surface-edge: rgba(255, 255, 255, 0.09);
+  --color-surface-inset: rgba(0, 0, 0, 0.16);
+
+  /* BRAND ACCENTS */
+
   --color-champagne: #D4A373;
   --color-wine: #470A10;
+  --color-accent: var(--color-champagne);
 
-  /* Hero background effects */
+  /* ATMOSPHERE */
+
+  --color-hero-secondary: #D1D2D3;
   --color-hero-grid: rgba(248, 249, 250, 0.035);
+
   --color-hero-glow: rgba(71, 10, 16, 0.48);
   --color-hero-glow-soft: rgba(71, 10, 16, 0.16);
 
+  --color-glow-champagne: rgba(212, 163, 115, 0.12);
+  --color-glow-wine: rgba(71, 10, 16, 0.20);
+
+  /* DEPTH & ELEVATION */
+
+  --color-shadow: rgba(0, 0, 0, 0.24);
+  --color-shadow-soft: rgba(0, 0, 0, 0.14);
+  --color-shadow-strong: rgba(0, 0, 0, 0.34);
+
+  --shadow-card:
+    0 8px 24px rgba(0, 0, 0, 0.16),
+    0 2px 6px rgba(0, 0, 0, 0.10);
+
+  --shadow-card-hover:
+    0 16px 36px rgba(0, 0, 0, 0.22),
+    0 4px 10px rgba(0, 0, 0, 0.12);
+
+  --shadow-floating:
+    0 22px 55px rgba(0, 0, 0, 0.30),
+    0 6px 16px rgba(0, 0, 0, 0.14);
+
+  --shadow-inset:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+
+  /* GRADIENTS */
+
+  --gradient-page:
+    radial-gradient(
+      ellipse at 85% 5%,
+      rgba(71, 10, 16, 0.12),
+      transparent 42%
+    ),
+    var(--color-background);
+
+  --gradient-card:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.045),
+      transparent 55%
+    );
+
+  --gradient-accent:
+    linear-gradient(
+      135deg,
+      #D4A373,
+      #B98558
+    );
+
+  /* INTERFACE EFFECTS */
+
+  --color-overlay: rgba(0, 0, 0, 0.55);
+  --color-hover: rgba(248, 249, 250, 0.055);
+  --color-active: rgba(212, 163, 115, 0.12);
+  --color-focus: rgba(212, 163, 115, 0.30);
+
+  /* TYPOGRAPHY */
+
+  --font-primary: 'Space Grotesk', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+
+  --heading-xs: clamp(1.25rem, 1.8vw, 1.5rem);
+  --heading-sm: clamp(1.5rem, 2.2vw, 1.875rem);
+  --heading-md: clamp(1.875rem, 3vw, 2.5rem);
+  --heading-lg: clamp(2.25rem, 4vw, 3.25rem);
+  --heading-xl: clamp(2.75rem, 5.5vw, 4.5rem);
+
+  --line-height-tight: 1.12;
+  --line-height-heading: 1.2;
+  --line-height-body: 1.7;
+  --line-height-compact: 1.5;
+
+  --tracking-tight: -0.045em;
+  --tracking-normal: -0.015em;
+  --tracking-wide: 0.06em;
+
+  /* LAYOUT & SPACING */
+
+  --container-width: 1120px;
+  --page-gutter: clamp(18px, 4vw, 40px);
+
+  --section-spacing: clamp(64px, 8vw, 100px);
+  --component-spacing: clamp(20px, 3vw, 32px);
+
+  /* INTERACTION */
+
   --transition: 0.3s ease;
+  --transition-fast: 0.2s ease;
 }
+
+
+/* =========================================
+   LIGHT THEME
+   ARCHITECTURAL LIGHT
+========================================= */
 
 :root[data-theme='light'] {
   color-scheme: light;
 
-  --color-hero-secondary: #6F482B;
+  /* COLOUR SYSTEM */
 
-  /* Warm cream palette */
-  --color-background: #FDEFD6;
-  --color-surface: #FFF7E9;
-  --color-surface-raised: #F5E5CB;
+  --color-background: #E9EDF2;
+  --color-surface: #F3F5F8;
+  --color-surface-raised: #FFFFFF;
+  --color-surface-soft: #DFE5EC;
 
-  --color-white: #34210A;
-  --color-text: #34210A;
-  --color-muted: #756B5C;
+  --color-white: #20262E;
+  --color-text: #20262E;
+  --color-muted: #626D79;
   --color-text-muted: var(--color-muted);
 
-  --color-border: rgba(52, 33, 10, 0.14);
-  --color-champagne: #A87543;
-  --color-wine: #470A10;
+  --color-border: rgba(32, 38, 46, 0.12);
+  --color-border-strong: rgba(32, 38, 46, 0.21);
 
-  /* Hero background effects */
-  --color-hero-grid: rgba(52, 33, 10, 0.055);
-  --color-hero-glow: rgba(71, 10, 16, 0.13);
-  --color-hero-glow-soft: rgba(71, 10, 16, 0.05);
+  --color-surface-highlight: rgba(255, 255, 255, 0.90);
+  --color-surface-edge: rgba(255, 255, 255, 0.82);
+  --color-surface-inset: rgba(49, 62, 78, 0.055);
+
+  /* BRAND ACCENTS */
+
+  --color-champagne: #987047;
+  --color-wine: #470A10;
+  --color-accent: var(--color-champagne);
+
+  /* ATMOSPHERE */
+
+  --color-hero-secondary: #596473;
+  --color-hero-grid: rgba(32, 38, 46, 0.055);
+
+  --color-hero-glow: rgba(71, 10, 16, 0.15);
+  --color-hero-glow-soft: rgba(71, 10, 16, 0.075);
+
+  --color-glow-champagne: rgba(155, 116, 76, 0.13);
+  --color-glow-wine: rgba(71, 10, 16, 0.075);
+
+  /* DEPTH & ELEVATION */
+
+  --color-shadow: rgba(35, 45, 58, 0.14);
+  --color-shadow-soft: rgba(35, 45, 58, 0.075);
+  --color-shadow-strong: rgba(35, 45, 58, 0.19);
+
+  --shadow-card:
+    0 10px 26px rgba(35, 45, 58, 0.085),
+    0 2px 6px rgba(35, 45, 58, 0.045),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+
+  --shadow-card-hover:
+    0 18px 38px rgba(35, 45, 58, 0.13),
+    0 5px 12px rgba(35, 45, 58, 0.065),
+    0 1px 0 rgba(255, 255, 255, 0.90);
+
+  --shadow-floating:
+    0 24px 55px rgba(35, 45, 58, 0.16),
+    0 8px 18px rgba(35, 45, 58, 0.075),
+    0 1px 0 rgba(255, 255, 255, 0.95);
+
+  --shadow-inset:
+    inset 0 1px 2px rgba(35, 45, 58, 0.07),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.72);
+
+  /* GRADIENTS */
+
+  --gradient-page:
+    radial-gradient(
+      ellipse at 88% 4%,
+      rgba(155, 116, 76, 0.095),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 8% 45%,
+      rgba(71, 10, 16, 0.035),
+      transparent 42%
+    ),
+    var(--color-background);
+
+  --gradient-card:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.96),
+      rgba(255, 255, 255, 0.62) 55%,
+      rgba(235, 239, 244, 0.48)
+    );
+
+  --gradient-accent:
+    linear-gradient(
+      135deg,
+      #A9855D,
+      #805A37
+    );
+
+  /* INTERFACE EFFECTS */
+
+  --color-overlay: rgba(20, 25, 32, 0.58);
+  --color-hover: rgba(32, 38, 46, 0.055);
+  --color-active: rgba(155, 116, 76, 0.12);
+  --color-focus: rgba(155, 116, 76, 0.26);
+}
+
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--color-background);
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+
+  background: var(--gradient-page);
+  background-attachment: fixed;
   color: var(--color-text);
+
+  font-family: var(--font-primary);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: var(--line-height-body);
+  letter-spacing: var(--tracking-normal);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 
   transition:
     background-color var(--transition),
     color var(--transition);
+}
+
+
+/* =========================================
+   HEADINGS
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  margin-bottom: 0;
+
+  color: var(--color-text);
+  font-family: var(--font-primary);
+  font-weight: 500;
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--tracking-tight);
+
+  text-wrap: balance;
+}
+
+
+/* =========================================
+   BODY TEXT
+========================================= */
+
+p {
+  margin-top: 0;
+  margin-bottom: 0;
+
+  font-family: var(--font-primary);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: var(--line-height-body);
+  letter-spacing: var(--tracking-normal);
+
+  text-wrap: pretty;
+}
+
+
+/* =========================================
+   FORM ELEMENTS
+========================================= */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  color: var(--color-text);
+}
+
+
+/* =========================================
+   LINKS
+========================================= */
+
+a {
+  color: inherit;
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: var(--color-background);
+  background: var(--color-champagne);
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
