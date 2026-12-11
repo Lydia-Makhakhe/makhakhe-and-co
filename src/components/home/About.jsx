@@ -1,13 +1,8 @@
+
 import {
   ArrowUpRight,
   Network,
   Code2,
-  Mail,
-  Camera,
-  Globe,
-  FileText,
-  MessageCircle,
-  Copy,
   Lightbulb,
   HeartHandshake,
   Palette,
@@ -15,82 +10,22 @@ import {
   BriefcaseBusiness,
 } from 'lucide-react';
 
-import { Link, useNavigate } from 'react-router-dom';
-
+import { Link } from 'react-router-dom';
 import './About.css';
 
 const profile = {
   name: 'Tleleng Makhakhe',
   role: 'Software Engineer',
-  location: 'Lesotho',
   portrait: '/images/profile/my portrait.jpeg',
-  email: '',
-  linkedin: '',
-  github: '',
-  cv: '/documents/Tleleng-Makhakhe-CV.pdf',
-  website: '',
-  instagram: '',
-  whatsapp: '',
+  linkedin: 'https://www.linkedin.com/in/tleleng-makhakhe/',
+  github: 'https://github.com/Lydia-Makhakhe',
   projects: '/#work',
 };
-
-const profileLinks = [
-  {
-    label: 'LinkedIn',
-    description: 'Professional network',
-    href: profile.linkedin,
-    icon: Network,
-  },
-  {
-    label: 'GitHub',
-    description: 'Code and repositories',
-    href: profile.github,
-    icon: Code2,
-  },
-  {
-    label: 'Curriculum Vitae',
-    description: 'Experience and qualifications',
-    href: profile.cv,
-    icon: FileText,
-  },
-  {
-    label: 'Email',
-    description: 'Get in touch directly',
-    href: profile.email ? `mailto:${profile.email}` : '',
-    icon: Mail,
-  },
-  {
-    label: 'Featured Projects',
-    description: 'Explore selected work',
-    href: profile.projects,
-    icon: BriefcaseBusiness,
-  },
-  {
-    label: 'Personal Website',
-    description: 'My digital space',
-    href: profile.website,
-    icon: Globe,
-  },
-  {
-    label: 'Instagram',
-    description: 'Creative side and interests',
-    href: profile.instagram,
-    icon: Camera,
-  },
-  {
-    label: 'WhatsApp',
-    description: 'Start a conversation',
-    href: profile.whatsapp
-      ? `https://wa.me/${profile.whatsapp.replace(/\D/g, '')}`
-      : '',
-    icon: MessageCircle,
-  },
-];
 
 const qualities = [
   {
     title: 'Creative thinking',
-    description: 'Fresh perspectives and imaginative problem-solving.',
+    description: 'Exploring fresh perspectives and possibilities.',
     icon: Palette,
   },
   {
@@ -100,7 +35,7 @@ const qualities = [
   },
   {
     title: 'Human-centred',
-    description: 'Keeping people and their needs at the centre.',
+    description: 'Keeping people and their needs in focus.',
     icon: HeartHandshake,
   },
   {
@@ -110,50 +45,44 @@ const qualities = [
   },
 ];
 
+const profileLinks = [
+  {
+    label: 'LinkedIn',
+    description: 'Professional network and experience',
+    href: profile.linkedin,
+    icon: Network,
+    external: true,
+  },
+  {
+    label: 'GitHub',
+    description: 'Code, repositories and experiments',
+    href: profile.github,
+    icon: Code2,
+    external: true,
+  },
+  {
+    label: 'Featured Projects',
+    description: 'Selected work and collaborations',
+    href: profile.projects,
+    icon: BriefcaseBusiness,
+    internal: true,
+  },
+];
+
 function About() {
-  const navigate = useNavigate();
-
-  const availableLinks = profileLinks.filter((link) => link.href);
-
-  // Ensure the Contact page opens at the very top.
-  const handleContactNavigation = () => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'instant',
-    });
-
-    navigate('/contact');
-
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'instant',
-    });
-  };
-
-  const copyEmail = async () => {
-    if (!profile.email) return;
-
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      alert('Email address copied.');
-    } catch {
-      window.location.href = `mailto:${profile.email}`;
-    }
-  };
-
   return (
     <section className="about-section" id="about">
       <div className="about-background-grid" aria-hidden="true" />
       <div className="about-background-glow" aria-hidden="true" />
 
       <div className="about-container">
+
         {/* PAGE INTRODUCTION */}
         <header className="about-heading">
           <div className="about-eyebrow">
             <span className="about-eyebrow-line" />
             <span>PERSONAL DIGITAL PROFILE</span>
+            <span className="about-eyebrow-index">001 / ABOUT</span>
           </div>
 
           <div className="about-heading-content">
@@ -162,42 +91,17 @@ function About() {
             </h2>
 
             <p>
-              A little about the person behind the work.
+              A little about the person behind the work, the thinking
+              and the ideas.
             </p>
           </div>
         </header>
 
-        {/* IDENTITY */}
+        {/* IDENTITY AND INTRODUCTION */}
         <div className="identity-layout">
-          <article className="identity-card">
-            <div className="identity-card-glare" aria-hidden="true" />
 
-            <div className="identity-card-top">
-              <div className="identity-brand">
-                <span className="identity-brand-dot" />
-                MAKHAKHE & CO.
-              </div>
-
-              <span className="identity-card-mark">
-                DIGITAL ENGINEERING
-              </span>
-            </div>
-
-            <div className="identity-visual">
-              <div className="identity-visual-grid" />
-              <div className="identity-visual-glow" />
-
-              <div className="identity-orbit identity-orbit-one" />
-              <div className="identity-orbit identity-orbit-two" />
-              <div className="identity-orbit identity-orbit-three" />
-
-              <div className="identity-orbit-point" />
-
-              <div className="identity-crosshair identity-crosshair-one" />
-              <div className="identity-crosshair identity-crosshair-two" />
-
-              <div className="identity-monogram">TM</div>
-
+          <div className="identity-profile">
+            <div className="identity-portrait-frame">
               <img
                 src={profile.portrait}
                 alt={`Portrait of ${profile.name}`}
@@ -206,46 +110,18 @@ function About() {
                   event.currentTarget.style.display = 'none';
                 }}
               />
-
-              <div className="identity-portrait-shine" />
-              <div className="identity-scan-line" />
             </div>
 
-            <div className="identity-details">
-              <div className="identity-name-block">
-                <span className="identity-label">HELLO, I'M</span>
+            <div className="identity-profile-details">
+              <div>
                 <h3>{profile.name}</h3>
+                <p>{profile.role}</p>
               </div>
 
-              <div className="identity-meta">
-                <div>
-                  <span className="identity-label">PROFESSION</span>
-                  <p>{profile.role}</p>
-                </div>
-
-                <div>
-                  <span className="identity-label">BASED IN</span>
-                  <p className="identity-location">
-                    <span
-                      className="lesotho-flag"
-                      role="img"
-                      aria-label="Lesotho flag"
-                    >
-                      🇱🇸
-                    </span>
-                    {profile.location}
-                  </p>
-                </div>
-              </div>
+              <span className="identity-profile-mark">M&amp;CO.</span>
             </div>
+          </div>
 
-            <div className="identity-card-bottom">
-              <span>TECHNOLOGY · CREATIVITY · PURPOSE</span>
-              <span className="identity-card-symbol">M&CO.</span>
-            </div>
-          </article>
-
-          {/* INTRODUCTION */}
           <div className="identity-introduction">
             <span className="about-small-label">A LITTLE ABOUT ME</span>
 
@@ -274,7 +150,7 @@ function About() {
                 return (
                   <div className="identity-quality" key={quality.title}>
                     <div className="quality-icon">
-                      <Icon size={17} strokeWidth={1.7} />
+                      <Icon size={16} strokeWidth={1.7} />
                     </div>
 
                     <div className="quality-copy">
@@ -285,17 +161,6 @@ function About() {
                 );
               })}
             </div>
-
-            {profile.email && (
-              <button
-                className="about-copy-email"
-                onClick={copyEmail}
-                type="button"
-              >
-                <Copy size={15} />
-                Copy email address
-              </button>
-            )}
           </div>
         </div>
 
@@ -305,116 +170,95 @@ function About() {
             <div>
               <span className="about-small-label">DIGITAL CONNECTIONS</span>
               <h3>Find me elsewhere.</h3>
+              <p>
+                A few places to explore what I do and what I create.
+              </p>
             </div>
 
-            <span className="about-section-index">CONNECT / 002</span>
+            <span className="about-section-index">002 / CONNECT</span>
           </div>
 
-          <div className="profile-links-heading">
-            <span>AVAILABLE CHANNELS</span>
-            <span>
-              {String(availableLinks.length).padStart(2, '0')} ENTRIES
-            </span>
-          </div>
+          <div className="profile-links-grid">
+            {profileLinks.map((link, index) => {
+              const Icon = link.icon;
 
-          {availableLinks.length > 0 ? (
-            <div className="profile-links-grid">
-              {availableLinks.map((link) => {
-                const Icon = link.icon;
-                const isFeaturedProjects =
-                  link.label === 'Featured Projects';
-                const isCV = link.label === 'Curriculum Vitae';
-                const isEmail = link.href.startsWith('mailto:');
+              const content = (
+                <>
+                  <span className="profile-link-number">
+                    0{index + 1}
+                  </span>
 
-                const cardContent = (
-                  <>
-                    <div className="profile-link-icon">
-                      <Icon size={18} strokeWidth={1.7} />
-                    </div>
+                  <div className="profile-link-icon">
+                    <Icon size={18} strokeWidth={1.7} />
+                  </div>
 
-                    <div className="profile-link-information">
-                      <h4>{link.label}</h4>
-                      <p>{link.description}</p>
-                    </div>
+                  <div className="profile-link-information">
+                    <h4>{link.label}</h4>
+                    <p>{link.description}</p>
+                  </div>
 
-                    <div className="profile-link-action">
-                      <ArrowUpRight size={16} strokeWidth={1.7} />
-                    </div>
-                  </>
-                );
+                  <ArrowUpRight
+                    className="profile-link-arrow"
+                    size={17}
+                    strokeWidth={1.7}
+                  />
+                </>
+              );
 
-                if (isFeaturedProjects) {
-                  return (
-                    <Link
-                      to={link.href}
-                      key={link.label}
-                      className="profile-link-card"
-                    >
-                      {cardContent}
-                    </Link>
-                  );
-                }
-
+              if (link.internal) {
                 return (
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.href}
                     key={link.label}
                     className="profile-link-card"
-                    target={
-                      isEmail || isCV ? undefined : '_blank'
-                    }
-                    rel={
-                      isEmail || isCV
-                        ? undefined
-                        : 'noopener noreferrer'
-                    }
-                    download={isCV ? true : undefined}
                   >
-                    {cardContent}
-                  </a>
+                    {content}
+                  </Link>
                 );
-              })}
-            </div>
-          ) : (
-            <p className="profile-links-placeholder">
-              Digital connections will appear here soon.
-            </p>
-          )}
+              }
+
+              return (
+                <a
+                  href={link.href}
+                  key={link.label}
+                  className="profile-link-card"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {content}
+                </a>
+              );
+            })}
+          </div>
         </section>
 
-        {/* CONTACT */}
-        <section className="about-contact" id="contact">
-          <div className="contact-decoration" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </div>
-
-          <div className="about-contact-content">
-            <span className="about-small-label">THE NEXT CONNECTION</span>
+        {/* NEXT CONNECTION */}
+        <section className="about-contact" id="next-connection">
+          <div className="about-contact-copy">
+            <span className="about-small-label">
+              THE NEXT CONNECTION
+            </span>
 
             <h3>
-              Let's make <span>something meaningful.</span>
+              Have something in mind?
+              <span> Let's talk.</span>
             </h3>
 
             <p>
-              Have an idea, an opportunity or a project worth exploring?
-              Let's connect.
+              A project, an opportunity or simply an idea worth exploring.
+              I'd love to hear about it.
             </p>
           </div>
 
-          <button
-            type="button"
-            className="about-contact-link"
-            onClick={handleContactNavigation}
-          >
-            Get in touch
-            <ArrowUpRight size={17} />
-          </button>
+          <Link to="/contact" className="about-contact-link">
+            <span>Get in touch</span>
+            <ArrowUpRight size={18} strokeWidth={1.8} />
+          </Link>
         </section>
 
+        {/* PAGE FOOTER */}
         <footer className="about-page-footer">
-          <span>MAKHAKHE & CO.</span>
+          <span>MAKHAKHE &amp; CO.</span>
           <span>LESOTHO · SOUTHERN AFRICA</span>
         </footer>
       </div>

@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/refs */
 
 import { useState, useEffect, useRef } from 'react';
 
@@ -49,7 +50,12 @@ const navigationLinks = [
 ========================================= */
 
 const MUSIC_SOURCE = '/audio/site-music.mp3';
+
 const MUSIC_VOLUME = 0.22;
+
+// Audio transition durations in milliseconds.
+const MUSIC_FADE_IN = 1600;
+const MUSIC_FADE_OUT = 1200;
 
 /* =========================================
    NAVBAR
@@ -58,9 +64,16 @@ const MUSIC_VOLUME = 0.22;
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicEnabled, setMusicEnabled] = useState(false);
   const [musicError, setMusicError] = useState(false);
 
   const audioRef = useRef(null);
+
+  // Tracks whether music should currently be playing.
+  const musicRequestedRef = useRef(false);
+
+  // Stores the current animation frame.
+  const fadeAnimationRef = useRef(null);
 
   const { toggleTheme, isDark } = useThemeLanguage();
 
@@ -68,6 +81,87 @@ function Navbar() {
   const navigate = useNavigate();
 
   const closeMenu = () => setMenuOpen(false);
+
+  /* =========================================
+     AUDIO FADE CONTROLLER
+
+     Gradually changes the audio volume using
+     requestAnimationFrame.
+
+     Smoothstep easing creates a gentle
+     acceleration and deceleration.
+  ========================================= */
+
+  const fadeAudio = (
+    targetVolume,
+    duration,
+    pauseAtEnd = false
+  ) => {
+    const audio = audioRef.current;
+
+    if (!audio) return;
+
+    // Stop any previous volume animation.
+    if (fadeAnimationRef.current !== null) {
+      window.cancelAnimationFrame(
+        fadeAnimationRef.current
+      );
+
+      fadeAnimationRef.current = null;
+    }
+
+    const startVolume = audio.volume;
+    const startTime = performance.now();
+
+    const animateFade = (currentTime) => {
+      // Ignore outdated animations.
+      const shouldBePlaying = targetVolume > 0;
+
+      if (
+        musicRequestedRef.current !== shouldBePlaying
+      ) {
+        return;
+      }
+
+      const elapsed = currentTime - startTime;
+
+      const progress = Math.min(
+        elapsed / duration,
+        1
+      );
+
+      // Smoothstep easing.
+      const easedProgress =
+        progress * progress * (3 - 2 * progress);
+
+      // Interpolate between current and target volume.
+      audio.volume =
+        startVolume +
+        (targetVolume - startVolume) * easedProgress;
+
+      if (progress < 1) {
+        fadeAnimationRef.current =
+          window.requestAnimationFrame(animateFade);
+
+        return;
+      }
+
+      audio.volume = targetVolume;
+      fadeAnimationRef.current = null;
+
+      // Only pause after the fade-out has completed.
+      if (
+        pauseAtEnd &&
+        !musicRequestedRef.current
+      ) {
+        audio.pause();
+        audio.volume = MUSIC_VOLUME;
+      }
+    };
+
+    fadeAnimationRef.current =
+      window.requestAnimationFrame(animateFade);
+  };
 
   /* =========================================
      AUDIO INITIALISATION
@@ -84,12 +178,23 @@ function Navbar() {
     }
 
     return () => {
+      if (fadeAnimationRef.current !== null) {
+        window.cancelAnimationFrame(
+          fadeAnimationRef.current
+        );
+      }
+
+      musicRequestedRef.current = false;
+
       audio?.pause();
     };
   }, []);
 
   /* =========================================
      MUSIC TOGGLE
+
+     Supports reversing a fade while it is
+     already in progress.
   ========================================= */
 
   const handleMusicToggle = async () => {
@@ -97,19 +202,81 @@ function Navbar() {
 
     if (!audio) return;
 
-    if (!audio.paused) {
-      audio.pause();
+    // React state controls the button. The ref tracks audio intent.
+    const shouldPlay = !musicEnabled;
+
+    musicRequestedRef.current = shouldPlay;
+    setMusicEnabled(shouldPlay);
+
+    if (shouldPlay) {
+      try {
+        setMusicError(false);
+
+        // Start playback silently if currently paused.
+        if (audio.paused) {
+          audio.volume = 0;
+
+          await audio.play();
+        }
+
+        // Fade into the configured volume.
+        fadeAudio(
+          MUSIC_VOLUME,
+          MUSIC_FADE_IN
+        );
+      } catch (error) {
+        console.error(
+          'Music playback failed:',
+          error
+        );
+
+        musicRequestedRef.current = false;
+
+        if (fadeAnimationRef.current !== null) {
+          window.cancelAnimationFrame(
+            fadeAnimationRef.current
+          );
+
+          fadeAnimationRef.current = null;
+        }
+
+        audio.pause();
+        audio.volume = MUSIC_VOLUME;
+
+        setMusicPlaying(false);
+        setMusicEnabled(false);
+        setMusicError(true);
+      }
+
       return;
     }
 
-    try {
-      setMusicError(false);
-      await audio.play();
-    } catch (error) {
-      console.error('Music playback failed:', error);
-      setMusicPlaying(false);
-      setMusicError(true);
+    // Fade out before pausing.
+    fadeAudio(
+      0,
+      MUSIC_FADE_OUT,
+      true
+    );
+  };
+
+  /* =========================================
+     AUDIO ERROR HANDLING
+  ========================================= */
+
+  const handleMusicError = () => {
+    if (fadeAnimationRef.current !== null) {
+      window.cancelAnimationFrame(
+        fadeAnimationRef.current
+      );
+
+      fadeAnimationRef.current = null;
     }
+
+    musicRequestedRef.current = false;
+
+    setMusicPlaying(false);
+    setMusicEnabled(false);
+    setMusicError(true);
   };
 
   /* =========================================
@@ -124,7 +291,10 @@ function Navbar() {
     const sectionPosition =
       section.getBoundingClientRect().top + window.scrollY;
 
-    window.scrollTo(0, sectionPosition);
+    window.scrollTo({
+      top: sectionPosition,
+      behavior: 'auto',
+    });
   };
 
   /* =========================================
@@ -225,7 +395,9 @@ function Navbar() {
 
     return (
       <button
-        className={`${className} ${musicPlaying ? 'is-playing' : ''}`}
+        className={`${className} ${
+          musicPlaying ? 'is-playing' : ''
+        }`}
         onClick={handleMusicToggle}
         type="button"
         aria-label={
@@ -235,7 +407,7 @@ function Navbar() {
               ? 'Turn background music off'
               : 'Turn background music on'
         }
-        aria-pressed={musicPlaying}
+        aria-pressed={musicRequestedRef.current}
         title={
           musicError
             ? 'Music could not be loaded'
@@ -250,7 +422,10 @@ function Navbar() {
           strokeWidth={1.8}
         />
 
-        <span className="music-toggle-equalizer" aria-hidden="true">
+        <span
+          className="music-toggle-equalizer"
+          aria-hidden="true"
+        >
           <span />
           <span />
           <span />
@@ -277,11 +452,10 @@ function Navbar() {
           setMusicPlaying(true);
           setMusicError(false);
         }}
-        onPause={() => setMusicPlaying(false)}
-        onError={() => {
+        onPause={() => {
           setMusicPlaying(false);
-          setMusicError(true);
         }}
+        onError={handleMusicError}
       />
 
       <div className="navbar-container">
@@ -365,6 +539,7 @@ function Navbar() {
             )}
           </button>
 
+          // eslint-disable-next-line react-hooks/refs
           {renderMusicControl(true)}
 
           <button

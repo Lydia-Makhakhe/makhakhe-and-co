@@ -167,7 +167,7 @@ function Hero() {
             variants={itemVariants}
           >
             <Link
-              to="/about#work"
+              to="/#work"
               className="hero-button-primary"
             >
               Explore our work
@@ -177,6 +177,13 @@ function Hero() {
             <Link
               to="/contact"
               className="hero-button-secondary"
+              onClick={() => {
+                window.scrollTo({
+                  top: 0,
+                  left: 0,
+                  behavior: 'instant',
+                });
+              }}
             >
               Start a conversation
             </Link>

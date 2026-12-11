@@ -17,7 +17,7 @@ const featuredProjects = [
     client: 'Hair Happens / Kate Collections',
     description:
       'A bespoke digital identity bringing together personal branding, two entrepreneurial ventures and contact details in one elegant experience.',
-    image: '/images/projects/digital-card-preview.jpeg',
+    image: '/images/projects/db-card.png',
     imageAlt:
       'Digital business card designed for Hair Happens and Kate Collections',
     visualClass: 'digital-card',
@@ -32,7 +32,7 @@ const featuredProjects = [
     client: 'Website reimagining',
     description:
       'A refined corporate experience for a property development and investment business, bringing its services, projects and identity together.',
-    image: '/images/projects/mgp-investments-preview.jpeg',
+    image: '/images/projects/mgp-logo.jpg',
     imageAlt: 'MGP Investments website preview',
     visualClass: 'mgp-investments',
     status: 'LIVE PROJECT',
@@ -46,7 +46,7 @@ const featuredProjects = [
     client: 'Business website',
     description:
       'A digital presence for an electrical services business, making its offering clearer and helping customers connect with the business.',
-    image: '/images/projects/makhakhe-electrics-preview.png',
+    image: '/images/projects/makhakhe-electrics-logo.png',
     imageAlt: 'Makhakhe Electrics website preview',
     visualClass: 'makhakhe-electrics',
     status: 'LIVE PROJECT',
@@ -59,6 +59,7 @@ function ProjectCard({ project }) {
   return (
     <article
       className={`featured-project-card featured-project-card--${project.visualClass}`}
+      data-reveal
     >
       <a
         href={project.url}
@@ -69,6 +70,8 @@ function ProjectCard({ project }) {
       >
         <div className="featured-project-visual">
           <div className="featured-project-visual-background" />
+
+          <div className="featured-project-visual-grid" />
 
           <img
             src={project.image}
@@ -96,6 +99,10 @@ function ProjectCard({ project }) {
 
           <span className="featured-project-visual-action">
             <ArrowUpRight size={19} strokeWidth={1.6} />
+          </span>
+
+          <span className="featured-project-visual-caption">
+            VIEW PROJECT
           </span>
         </div>
       </a>
@@ -127,6 +134,15 @@ function ProjectCard({ project }) {
         </div>
 
         <p>{project.description}</p>
+
+        <div className="featured-project-bottom-line">
+          <span>PROJECT / {project.number}</span>
+
+          <span className="featured-project-bottom-indicator">
+            <span />
+            AVAILABLE TO EXPLORE
+          </span>
+        </div>
       </div>
     </article>
   );
@@ -135,6 +151,7 @@ function ProjectCard({ project }) {
 function FeaturedWork() {
   const location = useLocation();
 
+  // Scroll to the work section when navigating to /#work.
   useEffect(() => {
     if (
       location.pathname !== '/' ||
@@ -153,6 +170,49 @@ function FeaturedWork() {
     return () => window.cancelAnimationFrame(frame);
   }, [location.pathname, location.hash]);
 
+  // Reveal project elements as they enter the viewport.
+  useEffect(() => {
+    const section = document.getElementById('work');
+
+    if (!section) return;
+
+    const revealElements = section.querySelectorAll('[data-reveal]');
+
+    if (!('IntersectionObserver' in window)) {
+      revealElements.forEach((element) => {
+        element.classList.add('is-visible');
+      });
+
+      return;
+    }
+
+    section.classList.add('motion-ready');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -45px 0px',
+      }
+    );
+
+    revealElements.forEach((element) => {
+      observer.observe(element);
+    });
+
+    return () => {
+      observer.disconnect();
+      section.classList.remove('motion-ready');
+    };
+  }, []);
+
   return (
     <section
       className="featured-work-section"
@@ -166,7 +226,10 @@ function FeaturedWork() {
 
         {/* SECTION INTRODUCTION */}
 
-        <div className="featured-work-heading">
+        <div
+          className="featured-work-heading"
+          data-reveal
+        >
           <div className="featured-work-eyebrow">
             <span className="featured-work-eyebrow-line" />
             <span>SELECTED WORK</span>
@@ -188,20 +251,21 @@ function FeaturedWork() {
 
             <div className="featured-work-heading-mark">
               <Sparkles size={17} strokeWidth={1.4} />
-              <span>DESIGNED WITH INTENTION. BUILT WITH PURPOSE.</span>
+              <span>
+                DESIGNED WITH INTENTION. BUILT WITH PURPOSE.
+              </span>
             </div>
           </div>
         </div>
 
         {/* PROJECT COLLECTION */}
 
-        <div className="featured-work-directory">
+        <div
+          className="featured-work-directory"
+          data-reveal
+        >
           <div className="featured-work-directory-heading">
             <span>THE PROJECT COLLECTION</span>
-
-            <span>
-              {String(featuredProjects.length).padStart(2, '0')} PROJECTS
-            </span>
           </div>
 
           <div className="featured-work-grid">
@@ -216,7 +280,10 @@ function FeaturedWork() {
 
         {/* CONNECTED CALL TO ACTION */}
 
-        <div className="featured-work-cta">
+        <div
+          className="featured-work-cta"
+          data-reveal
+        >
           <div className="featured-work-cta-content">
             <span className="featured-work-cta-label">
               WHAT'S NEXT?

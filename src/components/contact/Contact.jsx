@@ -12,59 +12,13 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
-  Clock3,
   LoaderCircle,
   Send,
   Sparkles,
-  Pencil,
-  MessageCircle,
 } from 'lucide-react';
 
 import { supabase } from '../../lib/supabase';
 import './Contact.css';
-
-const startingPoints = [
-  {
-    value: 'New project',
-    title: 'A new project',
-    description: 'I have an idea to bring to life.',
-    number: '01',
-  },
-  {
-    value: 'Existing system',
-    title: 'Something existing',
-    description: 'I want to improve something.',
-    number: '02',
-  },
-  {
-    value: 'Strategic guidance',
-    title: 'A little direction',
-    description: 'I need expert input or advice.',
-    number: '03',
-  },
-  {
-    value: 'Early-stage idea',
-    title: 'Still figuring it out',
-    description: "I'm not sure where to begin.",
-    number: '04',
-  },
-];
-
-const serviceOptions = [
-  'Websites & Web Applications',
-  'Software & Systems Development',
-  'UI/UX & Digital Experiences',
-  'Digital Strategy & Technology Advisory',
-  'Not sure yet',
-];
-
-const steps = [
-  { label: 'Your starting point', shortLabel: 'START' },
-  { label: 'Areas of interest', shortLabel: 'EXPLORE' },
-  { label: 'Your idea', shortLabel: 'YOUR IDEA' },
-  { label: 'Your details', shortLabel: 'YOU' },
-  { label: 'Review & send', shortLabel: 'REVIEW' },
-];
 
 const initialForm = {
   reason: '',
@@ -80,837 +34,637 @@ const initialForm = {
   consent: false,
 };
 
-const transitionVariants = {
-  initial: { opacity: 0 },
-  animate: {
-    opacity: 1,
-    transition: { duration: 0.22, ease: 'easeOut' },
+const startingPoints = [
+  {
+    value: 'New project',
+    number: '01',
+    title: 'A new project',
+    description: 'I have an idea I want to bring to life.',
   },
-  exit: {
-    opacity: 0,
-    transition: { duration: 0.12, ease: 'easeOut' },
+  {
+    value: 'Existing system',
+    number: '02',
+    title: 'Something existing',
+    description: 'I want to improve or build on something.',
   },
-};
+  {
+    value: 'Strategic guidance',
+    number: '03',
+    title: 'A little direction',
+    description: 'I need expert input or a fresh perspective.',
+  },
+  {
+    value: 'Early-stage idea',
+    number: '04',
+    title: 'Still figuring it out',
+    description: 'I have a thought, but need help shaping it.',
+  },
+];
 
-function Contact() {
-  const reduceMotion = useReducedMotion();
+const serviceOptions = [
+  'Websites & Web Applications',
+  'Software & Systems Development',
+  'UI/UX & Digital Experiences',
+  'Digital Strategy & Technology Advisory',
+  'Not sure yet',
+];
 
-  const [step, setStep] = useState(0);
+const timelineOptions = [
+  'As soon as possible',
+  'Within 1–3 months',
+  'Within 3–6 months',
+  'Just exploring for now',
+];
+
+const steps = [
+  'Your starting point',
+  'What you need',
+  'Make the connection',
+];
+
+function SelectionCard({ selected, onClick, number, title, description }) {
+  return (
+    <button
+      type="button"
+      className={`contact-selection-card ${selected ? 'selected' : ''}`}
+      onClick={onClick}
+      aria-pressed={selected}
+    >
+      <span className="selection-number">{number}</span>
+
+      <span className="selection-copy">
+        <span className="selection-title">{title}</span>
+        <span className="selection-description">{description}</span>
+      </span>
+
+      <span className="selection-indicator">
+        {selected && <Check size={15} strokeWidth={2.5} />}
+      </span>
+    </button>
+  );
+}
+
+function ServiceOption({ value, selected, onClick }) {
+  return (
+    <button
+      type="button"
+      className={`contact-service-option ${selected ? 'selected' : ''}`}
+      onClick={onClick}
+      aria-pressed={selected}
+    >
+      <span className="service-checkbox">
+        {selected && <Check size={13} strokeWidth={2.5} />}
+      </span>
+
+      <span>{value}</span>
+    </button>
+  );
+}
+
+function Field({ label, name, value, onChange, placeholder, type = 'text', required = false }) {
+  return (
+    <label className="contact-field">
+      <span className="field-label">
+        {label}
+        {required && <span className="required-mark">*</span>}
+      </span>
+
+      <input
+        type={type}
+        name={name}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
+        required={required}
+        autoComplete={
+          name === 'fullName'
+            ? 'name'
+            : name === 'email'
+              ? 'email'
+              : name === 'phone'
+                ? 'tel'
+                : name === 'organisation'
+                  ? 'organization'
+                  : 'off'
+        }
+      />
+    </label>
+  );
+}
+
+export default function Contact() {
   const [form, setForm] = useState(initialForm);
-  const [errors, setErrors] = useState({});
-  const [submitting, setSubmitting] = useState(false);
-  const [submissionError, setSubmissionError] = useState('');
-  const [reference, setReference] = useState('');
+  const [currentStep, setCurrentStep] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState(false);
+  const [enquiryReference, setEnquiryReference] = useState('');
 
-  const progress = ((step + 1) / steps.length) * 100;
+  const shouldReduceMotion = useReducedMotion();
 
-  const updateField = (field, value) => {
-    setForm((current) => ({
-      ...current,
-      [field]: value,
+  const updateForm = (name, value) => {
+    setForm((previous) => ({
+      ...previous,
+      [name]: value,
     }));
 
-    setErrors((current) => ({
-      ...current,
-      [field]: '',
-    }));
+    setError('');
+  };
+
+  const handleInputChange = (event) => {
+    const { name, value, type, checked } = event.target;
+
+    updateForm(name, type === 'checkbox' ? checked : value);
   };
 
   const toggleService = (service) => {
-    setForm((current) => {
-      const selected = current.serviceInterests;
+    setForm((previous) => {
+      const current = previous.serviceInterests;
 
       if (service === 'Not sure yet') {
         return {
-          ...current,
-          serviceInterests: selected.includes(service) ? [] : [service],
+          ...previous,
+          serviceInterests: current.includes(service) ? [] : [service],
         };
       }
 
-      const withoutNotSure = selected.filter(
-        (item) => item !== 'Not sure yet'
-      );
+      const withoutNotSure = current.filter((item) => item !== 'Not sure yet');
 
       return {
-        ...current,
+        ...previous,
         serviceInterests: withoutNotSure.includes(service)
           ? withoutNotSure.filter((item) => item !== service)
           : [...withoutNotSure, service],
       };
     });
 
-    setErrors((current) => ({
-      ...current,
-      serviceInterests: '',
-    }));
+    setError('');
   };
 
   const validateStep = () => {
-    const nextErrors = {};
-
-    if (step === 0 && !form.reason) {
-      nextErrors.reason = 'Please choose a starting point.';
+    if (currentStep === 0 && !form.reason) {
+      setError('Choose the option that best describes where you are.');
+      return false;
     }
 
-    if (step === 1 && form.serviceInterests.length === 0) {
-      nextErrors.serviceInterests = 'Choose at least one area to continue.';
+    if (currentStep === 1 && form.serviceInterests.length === 0) {
+      setError('Select at least one area you would like help with.');
+      return false;
     }
 
-    if (step === 2 && form.description.trim().length < 10) {
-      nextErrors.description =
-        'Please tell us a little more. At least 10 characters are needed.';
-    }
-
-    if (step === 2 && form.projectLink.trim()) {
-      try {
-        const url = new URL(form.projectLink);
-
-        if (!['http:', 'https:'].includes(url.protocol)) {
-          nextErrors.projectLink = 'Please enter a valid website URL.';
-        }
-      } catch {
-        nextErrors.projectLink = 'Please enter a valid website URL.';
-      }
-    }
-
-    if (step === 3) {
-      if (form.fullName.trim().length < 2) {
-        nextErrors.fullName = 'Please enter your name.';
+    if (currentStep === 2) {
+      if (!form.fullName.trim() || form.fullName.trim().length < 2) {
+        setError('Please enter your name.');
+        return false;
       }
 
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-        nextErrors.email = 'Please enter a valid email address.';
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!emailPattern.test(form.email.trim())) {
+        setError('Please enter a valid email address.');
+        return false;
       }
 
       if (
-        ['WhatsApp', 'Phone'].includes(form.contactMethod) &&
+        form.contactMethod !== 'Email' &&
         !form.phone.trim()
       ) {
-        nextErrors.phone = 'Please add a phone number for us to reach you.';
+        setError('Please provide a phone number for your preferred contact method.');
+        return false;
+      }
+
+      if (form.projectLink.trim()) {
+        try {
+          new URL(form.projectLink.trim());
+        } catch {
+          setError('Please enter a valid website link, including https://.');
+          return false;
+        }
       }
 
       if (!form.consent) {
-        nextErrors.consent =
-          'Please confirm that we may use your details to respond.';
+        setError('Please confirm that we may use your details to respond to your enquiry.');
+        return false;
       }
     }
 
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
+    setError('');
+    return true;
   };
 
-  const nextStep = () => {
+  const goNext = () => {
     if (!validateStep()) return;
 
-    setSubmissionError('');
-    setStep((current) => Math.min(current + 1, 4));
+    setCurrentStep((previous) => Math.min(previous + 1, 2));
   };
 
-  const previousStep = () => {
-    setErrors({});
-    setSubmissionError('');
-    setStep((current) => Math.max(current - 1, 0));
+  const goBack = () => {
+    setError('');
+    setCurrentStep((previous) => Math.max(previous - 1, 0));
   };
 
-  const goToStep = (targetStep) => {
-    setErrors({});
-    setSubmissionError('');
-    setStep(targetStep);
-  };
-
-  const submitEnquiry = async (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
-    if (!validateStep() || submitting) return;
+    if (!validateStep() || isSubmitting) return;
 
-    setSubmitting(true);
-    setSubmissionError('');
+    setIsSubmitting(true);
+    setError('');
+
+    const reference = `MC-${crypto.randomUUID()
+      .replaceAll('-', '')
+      .slice(0, 8)
+      .toUpperCase()}`;
 
     try {
-      // Generate a unique enquiry reference.
-      const enquiryReference = `MC-${crypto.randomUUID()
-        .replaceAll('-', '')
-        .slice(0, 8)
-        .toUpperCase()}`;
-
-      // Prepare the enquiry data for Supabase.
-      const enquiry = {
-        reference: enquiryReference,
-        reason: form.reason,
-        service_interests: form.serviceInterests,
-        project_description: form.description.trim(),
-        project_link: form.projectLink.trim() || null,
-        full_name: form.fullName.trim(),
-        email: form.email.trim().toLowerCase(),
-        organisation: form.organisation.trim() || null,
-        phone: form.phone.trim() || null,
-        contact_method: form.contactMethod,
-        timeline: form.timeline || null,
-      };
-
-      // Submit the enquiry to the Supabase database.
-      const { error } = await supabase
+      const { error: submissionError } = await supabase
         .from('enquiries')
-        .insert(enquiry);
+        .insert([
+          {
+            reference,
+            reason: form.reason,
+            service_interests: form.serviceInterests,
+            project_description: form.description.trim(),
+            project_link: form.projectLink.trim() || null,
+            full_name: form.fullName.trim(),
+            email: form.email.trim().toLowerCase(),
+            organisation: form.organisation.trim() || null,
+            phone: form.phone.trim() || null,
+            contact_method: form.contactMethod,
+            timeline: form.timeline || null,
+          },
+        ]);
 
-      // Log detailed Supabase errors for debugging.
-      if (error) {
-        console.error('Supabase insert error:', {
-          message: error.message,
-          details: error.details,
-          hint: error.hint,
-          code: error.code,
-          status: error.status,
-        });
-
-        throw error;
+      if (submissionError) {
+        throw submissionError;
       }
 
-      // Display the success screen only after a successful insert.
-      setReference(enquiryReference);
-      setStep(5);
+      setEnquiryReference(reference);
+      setSuccess(true);
+    } catch (submissionError) {
+      console.error('Enquiry submission failed:', submissionError);
 
-    } catch (error) {
-      // Log all available error information.
-      console.error('Enquiry submission failed:', {
-        name: error?.name,
-        message: error?.message,
-        code: error?.code,
-        details: error?.details,
-        hint: error?.hint,
-        status: error?.status,
-      });
-
-      // Keep the technical error away from website visitors.
-      setSubmissionError(
+      setError(
         'We could not submit your enquiry just now. Please try again. Your information has not been confirmed as received.'
       );
-
     } finally {
-      setSubmitting(false);
+      setIsSubmitting(false);
     }
   };
 
-  const renderStep = () => {
-    switch (step) {
-      case 0:
-        return (
-          <div className="brief-step-content">
-            <div className="brief-question-heading">
-              <span className="brief-step-number">01 / GETTING STARTED</span>
-              <h2>What brings you here?</h2>
-              <p>Choose the option that best describes where you are.</p>
-            </div>
-
-            <div className="brief-choice-grid">
-              {startingPoints.map((option) => {
-                const selected = form.reason === option.value;
-
-                return (
-                  <button
-                    type="button"
-                    key={option.value}
-                    className={`brief-choice-card ${selected ? 'selected' : ''}`}
-                    onClick={() => updateField('reason', option.value)}
-                    aria-pressed={selected}
-                  >
-                    <span className="brief-choice-number">
-                      {option.number}
-                    </span>
-
-                    <span className="brief-choice-copy">
-                      <strong>{option.title}</strong>
-                      <small>{option.description}</small>
-                    </span>
-
-                    <span className="brief-choice-indicator">
-                      {selected && <Check size={13} />}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <p className="brief-guidance">
-              <Sparkles size={13} />
-              Still exploring? That's a perfectly good place to start.
-            </p>
-
-            {errors.reason && (
-              <p className="brief-error" role="alert">{errors.reason}</p>
-            )}
-          </div>
-        );
-
-      case 1:
-        return (
-          <div className="brief-step-content">
-            <div className="brief-question-heading">
-              <span className="brief-step-number">02 / WHAT INTERESTS YOU</span>
-              <h2>What would you like to explore?</h2>
-              <p>Select any areas that catch your interest.</p>
-            </div>
-
-            <div className="brief-service-list">
-              {serviceOptions.map((service, index) => {
-                const selected = form.serviceInterests.includes(service);
-
-                return (
-                  <button
-                    type="button"
-                    key={service}
-                    className={`brief-service-option ${selected ? 'selected' : ''}`}
-                    onClick={() => toggleService(service)}
-                    aria-pressed={selected}
-                  >
-                    <span className="brief-service-index">
-                      0{index + 1}
-                    </span>
-
-                    <span className="brief-service-name">{service}</span>
-
-                    <span className="brief-choice-indicator">
-                      {selected && <Check size={13} />}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <p className="brief-guidance">
-              <Sparkles size={13} />
-              Not sure? That's fine. We can figure it out together.
-            </p>
-
-            {errors.serviceInterests && (
-              <p className="brief-error" role="alert">
-                {errors.serviceInterests}
-              </p>
-            )}
-          </div>
-        );
-
-      case 2:
-        return (
-          <div className="brief-step-content">
-            <div className="brief-question-heading">
-              <span className="brief-step-number">03 / YOUR IDEA</span>
-              <h2>Tell us what's on your mind.</h2>
-              <p>A few sentences are enough. No technical language needed.</p>
-            </div>
-
-            <div className="brief-field">
-              <div className="brief-label-row">
-                <label className="brief-label" htmlFor="project-description">
-                  What's the idea? <span>*</span>
-                </label>
-                <span className="brief-field-hint">A few sentences is enough</span>
-              </div>
-
-              <textarea
-                id="project-description"
-                className="brief-textarea"
-                rows={4}
-                maxLength={5000}
-                value={form.description}
-                onChange={(event) =>
-                  updateField('description', event.target.value)
-                }
-                placeholder="I'd like to create... / I'm experiencing a challenge with... / I need help exploring..."
-                aria-describedby="description-meta"
-              />
-
-              <div className="brief-field-meta" id="description-meta">
-                {errors.description ? (
-                  <p className="brief-error" role="alert">
-                    {errors.description}
-                  </p>
-                ) : (
-                  <span>Share only what you're comfortable sharing.</span>
-                )}
-
-                <small>{form.description.length}/5000</small>
-              </div>
-            </div>
-
-            <div className="brief-field brief-link-field">
-              <div className="brief-label-row">
-                <label className="brief-label" htmlFor="project-link">
-                  Existing website or project?
-                </label>
-                <span className="brief-optional">OPTIONAL</span>
-              </div>
-
-              <input
-                id="project-link"
-                className="brief-input"
-                type="url"
-                value={form.projectLink}
-                onChange={(event) =>
-                  updateField('projectLink', event.target.value)
-                }
-                placeholder="https://example.com"
-              />
-
-              {errors.projectLink && (
-                <p className="brief-error" role="alert">
-                  {errors.projectLink}
-                </p>
-              )}
-            </div>
-          </div>
-        );
-
-      case 3:
-        return (
-          <div className="brief-step-content">
-            <div className="brief-question-heading">
-              <span className="brief-step-number">04 / THE PERSON BEHIND IT</span>
-              <h2>How can we reach you?</h2>
-              <p>Just the essentials so we can get back to you.</p>
-            </div>
-
-            <div className="brief-field-grid">
-              <div className="brief-field">
-                <label className="brief-label" htmlFor="full-name">
-                  Your name <span>*</span>
-                </label>
-                <input
-                  id="full-name"
-                  className="brief-input"
-                  value={form.fullName}
-                  onChange={(event) =>
-                    updateField('fullName', event.target.value)
-                  }
-                  autoComplete="name"
-                  placeholder="Full name"
-                />
-                {errors.fullName && (
-                  <p className="brief-error" role="alert">{errors.fullName}</p>
-                )}
-              </div>
-
-              <div className="brief-field">
-                <label className="brief-label" htmlFor="email">
-                  Email address <span>*</span>
-                </label>
-                <input
-                  id="email"
-                  className="brief-input"
-                  type="email"
-                  value={form.email}
-                  onChange={(event) =>
-                    updateField('email', event.target.value)
-                  }
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                />
-                {errors.email && (
-                  <p className="brief-error" role="alert">{errors.email}</p>
-                )}
-              </div>
-
-              <div className="brief-field">
-                <label className="brief-label" htmlFor="organisation">
-                  Organisation <span className="brief-optional">OPTIONAL</span>
-                </label>
-                <input
-                  id="organisation"
-                  className="brief-input"
-                  value={form.organisation}
-                  onChange={(event) =>
-                    updateField('organisation', event.target.value)
-                  }
-                  autoComplete="organization"
-                  placeholder="Business or organisation"
-                />
-              </div>
-
-              <div className="brief-field">
-                <label className="brief-label" htmlFor="phone">
-                  Phone number <span className="brief-optional">OPTIONAL</span>
-                </label>
-                <input
-                  id="phone"
-                  className="brief-input"
-                  type="tel"
-                  value={form.phone}
-                  onChange={(event) =>
-                    updateField('phone', event.target.value)
-                  }
-                  autoComplete="tel"
-                  placeholder="+266 ..."
-                />
-                {errors.phone && (
-                  <p className="brief-error" role="alert">{errors.phone}</p>
-                )}
-              </div>
-
-              <div className="brief-field">
-                <label className="brief-label" htmlFor="contact-method">
-                  Preferred contact
-                </label>
-                <select
-                  id="contact-method"
-                  className="brief-input"
-                  value={form.contactMethod}
-                  onChange={(event) =>
-                    updateField('contactMethod', event.target.value)
-                  }
-                >
-                  <option>Email</option>
-                  <option>WhatsApp</option>
-                  <option>Phone</option>
-                </select>
-              </div>
-
-              <div className="brief-field">
-                <label className="brief-label" htmlFor="timeline">
-                  When would you like to begin?
-                </label>
-                <select
-                  id="timeline"
-                  className="brief-input"
-                  value={form.timeline}
-                  onChange={(event) =>
-                    updateField('timeline', event.target.value)
-                  }
-                >
-                  <option value="">No specific timeline</option>
-                  <option>As soon as possible</option>
-                  <option>Within 1 month</option>
-                  <option>Within 1–3 months</option>
-                  <option>Within 3–6 months</option>
-                  <option>More than 6 months</option>
-                  <option>Just exploring</option>
-                </select>
-              </div>
-            </div>
-
-            <label className="brief-consent">
-              <input
-                type="checkbox"
-                checked={form.consent}
-                onChange={(event) =>
-                  updateField('consent', event.target.checked)
-                }
-              />
-              <span>
-                Makhakhe & Co. may use these details to review and respond to
-                my enquiry.
-              </span>
-            </label>
-
-            {errors.consent && (
-              <p className="brief-error" role="alert">{errors.consent}</p>
-            )}
-          </div>
-        );
-
-      case 4:
-        return (
-          <div className="brief-step-content">
-            <div className="brief-question-heading">
-              <span className="brief-step-number">05 / FINAL CHECK</span>
-              <h2>Ready when you are.</h2>
-              <p>Take a quick look. You can still edit anything.</p>
-            </div>
-
-            <div className="brief-review">
-              <ReviewItem
-                title="Starting point"
-                value={form.reason}
-                onEdit={() => goToStep(0)}
-              />
-
-              <ReviewItem
-                title="Areas of interest"
-                value={form.serviceInterests.join(', ')}
-                onEdit={() => goToStep(1)}
-              />
-
-              <ReviewItem
-                title="Your idea"
-                value={form.description}
-                onEdit={() => goToStep(2)}
-              />
-
-              {form.projectLink && (
-                <ReviewItem
-                  title="Project link"
-                  value={form.projectLink}
-                  onEdit={() => goToStep(2)}
-                />
-              )}
-
-              <ReviewItem
-                title="Your details"
-                value={`${form.fullName} · ${form.email}`}
-                onEdit={() => goToStep(3)}
-              />
-
-              <ReviewItem
-                title="Preferred contact"
-                value={`${form.contactMethod}${form.phone ? ` · ${form.phone}` : ''}`}
-                onEdit={() => goToStep(3)}
-              />
-
-              {form.timeline && (
-                <ReviewItem
-                  title="Timeline"
-                  value={form.timeline}
-                  onEdit={() => goToStep(3)}
-                />
-              )}
-            </div>
-
-            <div className="brief-review-note">
-              <MessageCircle size={15} />
-              <span>
-                We'll review your enquiry and get back to you using your
-                preferred contact method.
-              </span>
-            </div>
-
-            {submissionError && (
-              <p className="brief-error brief-submit-error" role="alert">
-                {submissionError}
-              </p>
-            )}
-          </div>
-        );
-
-      default:
-        return null;
-    }
+  const resetForm = () => {
+    setForm(initialForm);
+    setCurrentStep(0);
+    setError('');
+    setSuccess(false);
+    setEnquiryReference('');
   };
 
-  if (step === 5) {
+  const transition = shouldReduceMotion
+    ? { duration: 0 }
+    : {
+        duration: 0.28,
+        ease: [0.22, 1, 0.36, 1],
+      };
+
+  if (success) {
     return (
-      <main className="contact-page">
-        <motion.section
-          className="contact-shell contact-success glass-panel"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: reduceMotion ? 0 : 0.3 }}
-        >
+      <main className="contact-page contact-success-page">
+        <div className="contact-shell success-shell">
           <motion.div
-            className="brief-success-icon"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: reduceMotion ? 0 : 0.25 }}
+            className="contact-success-card"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={transition}
           >
-            <CheckCircle2 size={32} strokeWidth={1.4} />
+            <div className="success-icon">
+              <CheckCircle2 size={34} strokeWidth={1.5} />
+            </div>
+
+            <span className="contact-eyebrow">ENQUIRY RECEIVED</span>
+
+            <h1>Your conversation starts here.</h1>
+
+            <p>
+              Thank you for reaching out. Your enquiry has been received
+              successfully. We’ll be in touch using your preferred contact
+              method.
+            </p>
+
+            <div className="success-reference">
+              <span>YOUR REFERENCE</span>
+              <strong>{enquiryReference}</strong>
+            </div>
+
+            <div className="success-actions">
+              <Link to="/" className="contact-primary-button">
+                Back to home <ArrowRight size={16} />
+              </Link>
+
+              <button
+                type="button"
+                className="contact-text-button"
+                onClick={resetForm}
+              >
+                Send another enquiry
+              </button>
+            </div>
           </motion.div>
-
-          <span className="brief-eyebrow">ENQUIRY RECEIVED</span>
-
-          <h1>
-            This is where
-            <br />
-            <span>something begins.</span>
-          </h1>
-
-          <p>
-            Thank you for reaching out. Your enquiry has been submitted
-            successfully. We'll review what you've shared and use your
-            preferred contact method to respond.
-          </p>
-
-          <div className="brief-reference">
-            <small>YOUR ENQUIRY REFERENCE</small>
-            <strong>{reference}</strong>
-          </div>
-
-          <Link to="/" className="brief-home-link">
-            <ArrowLeft size={15} /> Back to homepage
-          </Link>
-        </motion.section>
+        </div>
       </main>
     );
   }
 
   return (
     <main className="contact-page">
-      <div className="contact-background-glow contact-glow-one" />
-      <div className="contact-background-glow contact-glow-two" />
-
-      <section className="contact-shell">
-        <div className="contact-topbar">
-          <Link to="/" className="contact-home-back">
-            <ArrowLeft size={15} />
-            <span>Back to home</span>
-          </Link>
-
-          <span className="contact-topbar-label">
-            <span className="contact-topbar-dot" />
-            PROJECT ENQUIRY
-          </span>
-        </div>
-
-        <motion.header
-          className="contact-heading"
-          initial={false}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.2 }}
-        >
-          <span className="brief-eyebrow">
-            MAKHAKHE & CO. <span className="brief-heading-divider">/</span> LET'S BEGIN
-          </span>
+      <div className="contact-shell">
+        <header className="contact-heading">
+          <div className="contact-eyebrow">
+            <span className="eyebrow-dot" />
+            LET'S MAKE SOMETHING HAPPEN
+          </div>
 
           <h1>
             Good ideas need
             <br />
-            <span>somewhere to begin.</span>
+            somewhere to <span>begin.</span>
           </h1>
 
           <p>
-            A project, a challenge, or an idea taking shape.
-            Let's start with a conversation.
+            Whether you have a clear vision, an existing challenge or just
+            a thought taking shape, let's work out the next step together.
           </p>
-          <div className="contact-heading-meta">
-            <span className="contact-heading-meta-line" />
-            <span>DESIGN · SYSTEMS · TECHNOLOGY</span>
-          </div>
-        </motion.header>
 
-        <motion.div
-          className="brief-panel glass-panel"
-          initial={false}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.2 }}
-        >
-          <div className="brief-progress-top">
-            <div className="brief-progress-copy">
-              <span className="brief-progress-kicker">YOUR PROJECT BRIEF</span>
-              <span className="brief-step-count">
-                {String(step + 1).padStart(2, '0')}
-                <span> / 05</span>
-              </span>
+          <div className="contact-heading-note">
+            <Sparkles size={15} />
+            <span>Every good project starts with a conversation.</span>
+          </div>
+        </header>
+
+        <section className="contact-form-panel">
+          <div className="contact-form-top">
+            <div>
+              <span className="form-kicker">START A CONVERSATION</span>
+              <h2>{steps[currentStep]}</h2>
             </div>
 
-            <div className="brief-time-estimate">
-              <Clock3 size={13} />
-              <span>About 2 minutes</span>
+            <div className="step-counter" aria-label={`Step ${currentStep + 1} of 3`}>
+              <span>{String(currentStep + 1).padStart(2, '0')}</span>
+              <span className="step-divider">/</span>
+              <span className="step-total">03</span>
             </div>
           </div>
 
-          <div
-            className="brief-progress-track"
-            role="progressbar"
-            aria-label="Enquiry progress"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            aria-valuenow={progress}
-          >
-            <span style={{ width: `${progress}%` }} />
-          </div>
+          <form onSubmit={handleSubmit} noValidate>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={currentStep}
+                className="contact-step-content"
+                initial={shouldReduceMotion ? false : { opacity: 0, x: 12 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0, x: -12 }}
+                transition={transition}
+              >
+                {currentStep === 0 && (
+                  <div className="step-section">
+                    <div className="step-intro">
+                      <h3>What brings you here?</h3>
+                      <p>Choose the starting point that feels closest to your situation.</p>
+                    </div>
 
-          <div className="brief-progress-status">
-            <span>{steps[step].label}</span>
-            <span>
-              {Math.round(progress)}% complete
-            </span>
-          </div>
+                    <div className="starting-points-grid">
+                      {startingPoints.map((option) => (
+                        <SelectionCard
+                          key={option.value}
+                          number={option.number}
+                          title={option.title}
+                          description={option.description}
+                          selected={form.reason === option.value}
+                          onClick={() => updateForm('reason', option.value)}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
 
-          <form onSubmit={submitEnquiry} noValidate>
-            <div className="brief-content-window">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={step}
-                  variants={transitionVariants}
-                  initial="initial"
-                  animate="animate"
-                  exit="exit"
-                  transition={reduceMotion ? { duration: 0 } : undefined}
-                >
-                  {renderStep()}
-                </motion.div>
-              </AnimatePresence>
-            </div>
+                {currentStep === 1 && (
+                  <div className="step-section">
+                    <div className="step-intro">
+                      <h3>Where could we help?</h3>
+                      <p>Select as many areas as you need. You can always refine things later.</p>
+                    </div>
 
-            <div className="brief-navigation">
-              {step > 0 ? (
+                    <div className="services-grid">
+                      {serviceOptions.map((service) => (
+                        <ServiceOption
+                          key={service}
+                          value={service}
+                          selected={form.serviceInterests.includes(service)}
+                          onClick={() => toggleService(service)}
+                        />
+                      ))}
+                    </div>
+
+                    <label className="contact-field description-field">
+                      <span className="field-label">
+                        A little more context <span className="optional-label">OPTIONAL</span>
+                      </span>
+
+                      <textarea
+                        name="description"
+                        value={form.description}
+                        onChange={handleInputChange}
+                        placeholder="Tell us a little about what you have in mind..."
+                        rows={3}
+                      />
+                    </label>
+                  </div>
+                )}
+
+                {currentStep === 2 && (
+                  <div className="step-section">
+                    <div className="step-intro">
+                      <h3>Let's make the connection.</h3>
+                      <p>Just a few details so we know who we're speaking with.</p>
+                    </div>
+
+                    <div className="contact-fields-grid">
+                      <Field
+                        label="Your name"
+                        name="fullName"
+                        value={form.fullName}
+                        onChange={handleInputChange}
+                        placeholder="Full name"
+                        required
+                      />
+
+                      <Field
+                        label="Email address"
+                        name="email"
+                        value={form.email}
+                        onChange={handleInputChange}
+                        placeholder="you@example.com"
+                        type="email"
+                        required
+                      />
+
+                      <Field
+                        label="Organisation"
+                        name="organisation"
+                        value={form.organisation}
+                        onChange={handleInputChange}
+                        placeholder="Company or organisation"
+                      />
+
+                      <Field
+                        label="Phone number"
+                        name="phone"
+                        value={form.phone}
+                        onChange={handleInputChange}
+                        placeholder="Your phone number"
+                        type="tel"
+                      />
+
+                      <Field
+                        label="Website or project link"
+                        name="projectLink"
+                        value={form.projectLink}
+                        onChange={handleInputChange}
+                        placeholder="https://"
+                      />
+
+                      <label className="contact-field">
+                        <span className="field-label">When are you looking to start?</span>
+                        <select
+                          name="timeline"
+                          value={form.timeline}
+                          onChange={handleInputChange}
+                        >
+                          <option value="">No fixed timeline</option>
+                          {timelineOptions.map((option) => (
+                            <option key={option} value={option}>
+                              {option}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    </div>
+
+                    <div className="contact-preference">
+                      <span className="field-label">How should we reach you?</span>
+
+                      <div className="contact-method-options">
+                        {['Email', 'WhatsApp', 'Phone'].map((method) => (
+                          <button
+                            key={method}
+                            type="button"
+                            className={`contact-method-option ${
+                              form.contactMethod === method ? 'selected' : ''
+                            }`}
+                            onClick={() => updateForm('contactMethod', method)}
+                            aria-pressed={form.contactMethod === method}
+                          >
+                            {method}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="contact-summary">
+                      <div className="summary-heading">
+                        <span>YOUR STARTING POINT</span>
+                        <button type="button" onClick={() => setCurrentStep(0)}>
+                          Edit
+                        </button>
+                      </div>
+
+                      <p>{startingPoints.find((item) => item.value === form.reason)?.title}</p>
+
+                      <div className="summary-heading summary-services-heading">
+                        <span>AREAS OF INTEREST</span>
+                        <button type="button" onClick={() => setCurrentStep(1)}>
+                          Edit
+                        </button>
+                      </div>
+
+                      <p>{form.serviceInterests.join(' · ')}</p>
+                    </div>
+
+                    <label className="contact-consent">
+                      <input
+                        type="checkbox"
+                        name="consent"
+                        checked={form.consent}
+                        onChange={handleInputChange}
+                      />
+
+                      <span className="consent-check">
+                        <Check size={12} />
+                      </span>
+
+                      <span>
+                        I agree that Makhakhe & Co. may use my details to respond
+                        to this enquiry.
+                      </span>
+                    </label>
+                  </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
+
+            {error && (
+              <div className="contact-error" role="alert">
+                {error}
+              </div>
+            )}
+
+            <div className="contact-form-footer">
+              {currentStep > 0 ? (
                 <button
                   type="button"
-                  className="brief-back"
-                  onClick={previousStep}
-                  disabled={submitting}
+                  className="contact-back-button"
+                  onClick={goBack}
+                  disabled={isSubmitting}
                 >
-                  <ArrowLeft size={14} />
-                  <span>Back</span>
+                  <ArrowLeft size={16} />
+                  Back
                 </button>
               ) : (
-                <span className="brief-navigation-spacer" />
+                <span className="form-footer-hint">
+                  <span className="required-mark">*</span> Required information
+                </span>
               )}
 
-              {step < 4 ? (
+              {currentStep < 2 ? (
                 <button
                   type="button"
-                  className="brief-continue"
-                  onClick={nextStep}
+                  className="contact-primary-button"
+                  onClick={goNext}
                 >
-                  <span>Continue</span>
-                  <ArrowRight size={15} />
+                  Continue <ArrowRight size={16} />
                 </button>
               ) : (
                 <button
                   type="submit"
-                  className="brief-continue"
-                  disabled={submitting}
+                  className="contact-primary-button"
+                  disabled={isSubmitting}
                 >
-                  {submitting ? (
+                  {isSubmitting ? (
                     <>
-                      <LoaderCircle className="brief-spinner" size={15} />
-                      <span>Sending...</span>
+                      <LoaderCircle className="loading-icon" size={16} />
+                      Sending...
                     </>
                   ) : (
                     <>
-                      <span>Send enquiry</span>
-                      <Send size={14} />
+                      Send enquiry <Send size={15} />
                     </>
                   )}
                 </button>
               )}
             </div>
           </form>
-        </motion.div>
-
-        <motion.div
-          className="contact-reassurance"
-          initial={false}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.2 }}
-        >
-          <span className="contact-reassurance-dot" />
-          <span>
-            No pressure. No need to have everything figured out.
-            Just a conversation about what's possible.
-          </span>
-        </motion.div>
-      </section>
+        </section>
+      </div>
     </main>
   );
 }
-
-function ReviewItem({ title, value, onEdit }) {
-  return (
-    <div className="brief-review-item">
-      <div className="brief-review-copy">
-        <small>{title}</small>
-        <p>{value}</p>
-      </div>
-
-      <button
-        type="button"
-        onClick={onEdit}
-        aria-label={`Edit ${title}`}
-      >
-        <Pencil size={12} />
-        <span>Edit</span>
-      </button>
-    </div>
-  );
-}
-
-export default Contact;
