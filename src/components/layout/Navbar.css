@@ -14,7 +14,10 @@
   top: 0;
   left: 0;
   z-index: 100;
+
   width: 100%;
+  max-width: 100%;
+
   color: var(--color-text);
 
   isolation: isolate;
@@ -40,6 +43,7 @@
   z-index: -1;
   top: 0;
   left: 0;
+
   width: 100%;
   height: 100%;
 
@@ -87,6 +91,7 @@
   position: absolute;
   bottom: -1px;
   left: 0;
+
   width: 100%;
   height: 1px;
 
@@ -507,8 +512,6 @@
     transform var(--transition);
 }
 
-/* Subtle reflective sweep */
-
 .navbar-contact::before {
   content: '';
   position: absolute;
@@ -621,6 +624,11 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
   transform: translateY(-2px);
+}
+
+.navbar-menu-button.is-open {
+  color: var(--color-champagne);
+  border-color: var(--color-border-strong);
 }
 
 /* =========================================
@@ -1029,45 +1037,99 @@
 
 @media (max-width: 1050px) {
 
+  .navbar {
+    overflow-x: clip;
+  }
+
   .navbar-container {
     width: calc(100% - 48px);
     min-height: 85px;
 
-    gap: 20px;
+    gap: 14px;
     padding-inline: 0;
+
+    min-width: 0;
   }
+
+  /* Hide desktop navigation and actions */
 
   .navbar-links,
   .navbar-actions {
     display: none;
   }
 
+  /* Brand must be allowed to shrink */
+
+  .navbar-brand {
+    flex: 1 1 auto;
+    flex-shrink: 1;
+
+    min-width: 0;
+    max-width: 100%;
+
+    overflow: hidden;
+  }
+
+  .brand-name,
+  .brand-subtitle {
+    max-width: 100%;
+    white-space: nowrap;
+  }
+
+  /* Mobile controls stay together */
+
   .navbar-mobile-actions {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
 
-    gap: 7px;
+    flex: 0 0 auto;
+
+    gap: clamp(7px, 2vw, 12px);
+
+    min-width: 0;
     margin-left: auto;
   }
 
-  .mobile-theme-toggle {
+  .mobile-theme-toggle,
+  .music-toggle--mobile,
+  .navbar-menu-button {
     display: inline-flex;
+
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
   }
 
+  .mobile-theme-toggle,
   .music-toggle--mobile {
-    display: inline-flex;
+    width: 38px;
+    height: 38px;
   }
 
   .navbar-menu-button {
-    display: inline-flex;
+    position: relative;
+    z-index: 2;
+
+    width: 40px;
+    height: 40px;
+
+    padding: 0;
   }
+
+  /* Mobile dropdown */
 
   .mobile-menu {
     display: flex;
     flex-direction: column;
 
     position: relative;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    box-sizing: border-box;
 
     padding: 20px 24px 28px;
 
@@ -1084,12 +1146,27 @@
       0 24px 40px rgba(0, 0, 0, 0.06),
       inset 0 1px 0 rgba(255, 255, 255, 0.04);
 
-    overflow: hidden;
+    overflow-x: clip;
 
     transition:
       background var(--transition),
       border-color var(--transition),
       box-shadow var(--transition);
+  }
+
+  .mobile-menu-links,
+  .mobile-menu-bottom {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    box-sizing: border-box;
+  }
+
+  .mobile-menu-link,
+  .mobile-menu-contact {
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   .mobile-menu::before {
@@ -1122,7 +1199,12 @@
     width: calc(100% - 36px);
     min-height: 78px;
 
-    gap: 14px;
+    gap: 10px;
+  }
+
+  .navbar-brand {
+    min-width: 0;
+    flex: 1 1 auto;
   }
 
   .brand-name {
@@ -1131,6 +1213,46 @@
 
   .brand-subtitle {
     font-size: 8px;
+    letter-spacing: 0.14em;
+  }
+
+  .navbar-mobile-actions {
+    flex: 0 0 auto;
+    gap: 6px;
+  }
+
+  .mobile-theme-toggle,
+  .navbar-menu-button,
+  .music-toggle--mobile {
+    width: 36px;
+    height: 38px;
+  }
+
+  .mobile-menu {
+    padding: 16px 20px 25px;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+  .navbar-container {
+    width: calc(100% - 28px);
+    min-height: 74px;
+
+    gap: 8px;
+  }
+
+  .brand-name {
+    font-size: clamp(13px, 4vw, 15px);
+  }
+
+  .brand-subtitle {
+    font-size: 7px;
+    letter-spacing: 0.12em;
   }
 
   .navbar-mobile-actions {
@@ -1138,14 +1260,18 @@
   }
 
   .mobile-theme-toggle,
-  .navbar-menu-button,
   .music-toggle--mobile {
-    width: 38px;
-    height: 38px;
+    width: 33px;
+    height: 36px;
+  }
+
+  .navbar-menu-button {
+    width: 36px;
+    height: 36px;
   }
 
   .mobile-menu {
-    padding: 16px 20px 25px;
+    padding: 15px 16px 22px;
   }
 }
 

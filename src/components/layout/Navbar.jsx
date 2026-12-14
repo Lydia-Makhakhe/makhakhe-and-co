@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/refs */
 
 import { useState, useEffect, useRef } from 'react';
 
@@ -53,7 +52,6 @@ const MUSIC_SOURCE = '/audio/site-music.mp3';
 
 const MUSIC_VOLUME = 0.22;
 
-// Audio transition durations in milliseconds.
 const MUSIC_FADE_IN = 1600;
 const MUSIC_FADE_OUT = 1200;
 
@@ -68,11 +66,7 @@ function Navbar() {
   const [musicError, setMusicError] = useState(false);
 
   const audioRef = useRef(null);
-
-  // Tracks whether music should currently be playing.
   const musicRequestedRef = useRef(false);
-
-  // Stores the current animation frame.
   const fadeAnimationRef = useRef(null);
 
   const { toggleTheme, isDark } = useThemeLanguage();
@@ -84,12 +78,6 @@ function Navbar() {
 
   /* =========================================
      AUDIO FADE CONTROLLER
-
-     Gradually changes the audio volume using
-     requestAnimationFrame.
-
-     Smoothstep easing creates a gentle
-     acceleration and deceleration.
   ========================================= */
 
   const fadeAudio = (
@@ -101,7 +89,6 @@ function Navbar() {
 
     if (!audio) return;
 
-    // Stop any previous volume animation.
     if (fadeAnimationRef.current !== null) {
       window.cancelAnimationFrame(
         fadeAnimationRef.current
@@ -114,7 +101,6 @@ function Navbar() {
     const startTime = performance.now();
 
     const animateFade = (currentTime) => {
-      // Ignore outdated animations.
       const shouldBePlaying = targetVolume > 0;
 
       if (
@@ -130,11 +116,9 @@ function Navbar() {
         1
       );
 
-      // Smoothstep easing.
       const easedProgress =
         progress * progress * (3 - 2 * progress);
 
-      // Interpolate between current and target volume.
       audio.volume =
         startVolume +
         (targetVolume - startVolume) * easedProgress;
@@ -149,7 +133,6 @@ function Navbar() {
       audio.volume = targetVolume;
       fadeAnimationRef.current = null;
 
-      // Only pause after the fade-out has completed.
       if (
         pauseAtEnd &&
         !musicRequestedRef.current
@@ -165,9 +148,6 @@ function Navbar() {
 
   /* =========================================
      AUDIO INITIALISATION
-
-     Playback remains off until the visitor
-     deliberately activates the music button.
   ========================================= */
 
   useEffect(() => {
@@ -192,9 +172,6 @@ function Navbar() {
 
   /* =========================================
      MUSIC TOGGLE
-
-     Supports reversing a fade while it is
-     already in progress.
   ========================================= */
 
   const handleMusicToggle = async () => {
@@ -202,7 +179,6 @@ function Navbar() {
 
     if (!audio) return;
 
-    // React state controls the button. The ref tracks audio intent.
     const shouldPlay = !musicEnabled;
 
     musicRequestedRef.current = shouldPlay;
@@ -212,14 +188,11 @@ function Navbar() {
       try {
         setMusicError(false);
 
-        // Start playback silently if currently paused.
         if (audio.paused) {
           audio.volume = 0;
-
           await audio.play();
         }
 
-        // Fade into the configured volume.
         fadeAudio(
           MUSIC_VOLUME,
           MUSIC_FADE_IN
@@ -251,7 +224,6 @@ function Navbar() {
       return;
     }
 
-    // Fade out before pausing.
     fadeAudio(
       0,
       MUSIC_FADE_OUT,
@@ -403,15 +375,15 @@ function Navbar() {
         aria-label={
           musicError
             ? 'Music unavailable. Try again'
-            : musicPlaying
+            : musicEnabled
               ? 'Turn background music off'
               : 'Turn background music on'
         }
-        aria-pressed={musicRequestedRef.current}
+        aria-pressed={musicEnabled}
         title={
           musicError
             ? 'Music could not be loaded'
-            : musicPlaying
+            : musicEnabled
               ? 'Turn music off'
               : 'Turn music on'
         }
@@ -432,6 +404,44 @@ function Navbar() {
         </span>
       </button>
     );
+  };
+
+  /* =========================================
+     THEME CONTROL
+  ========================================= */
+
+  const renderThemeControl = (mobile = false) => (
+    <button
+      className={
+        mobile
+          ? 'mobile-theme-toggle'
+          : 'theme-toggle'
+      }
+      onClick={toggleTheme}
+      aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+      title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+      type="button"
+    >
+      {isDark ? (
+        <Sun size={mobile ? 19 : 17} />
+      ) : (
+        <Moon size={mobile ? 19 : 17} />
+      )}
+    </button>
+  );
+
+  /* =========================================
+     CONTACT NAVIGATION
+  ========================================= */
+
+  const handleContactNavigation = () => {
+    closeMenu();
+
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    });
   };
 
   /* =========================================
@@ -494,26 +504,14 @@ function Navbar() {
 
         <div className="navbar-actions">
 
-          <button
-            className="theme-toggle"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-            title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-            type="button"
-          >
-            {isDark ? (
-              <Sun size={17} />
-            ) : (
-              <Moon size={17} />
-            )}
-          </button>
+          {renderThemeControl()}
 
           {renderMusicControl()}
 
           <Link
             to="/contact"
             className="navbar-contact"
-            onClick={closeMenu}
+            onClick={handleContactNavigation}
           >
             <span>Start a project</span>
             <ArrowUpRight size={16} />
@@ -525,26 +523,15 @@ function Navbar() {
 
         <div className="navbar-mobile-actions">
 
-          <button
-            className="mobile-theme-toggle"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-            title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-            type="button"
-          >
-            {isDark ? (
-              <Sun size={19} />
-            ) : (
-              <Moon size={19} />
-            )}
-          </button>
+          {renderThemeControl(true)}
 
-          // eslint-disable-next-line react-hooks/refs
           {renderMusicControl(true)}
 
           <button
-            className="navbar-menu-button"
-            onClick={() => setMenuOpen(!menuOpen)}
+            className={`navbar-menu-button ${
+              menuOpen ? 'is-open' : ''
+            }`}
+            onClick={() => setMenuOpen((previous) => !previous)}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
@@ -595,7 +582,7 @@ function Navbar() {
               <Link
                 to="/contact"
                 className="mobile-menu-contact"
-                onClick={closeMenu}
+                onClick={handleContactNavigation}
               >
                 <span>Start a project</span>
                 <ArrowUpRight size={17} />
