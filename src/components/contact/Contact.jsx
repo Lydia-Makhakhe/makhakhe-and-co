@@ -82,7 +82,24 @@ const steps = [
   'Make the connection',
 ];
 
-function SelectionCard({ selected, onClick, number, title, description }) {
+function scrollToTop() {
+  window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: 'instant',
+  });
+
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
+
+function SelectionCard({
+  selected,
+  onClick,
+  number,
+  title,
+  description,
+}) {
   return (
     <button
       type="button"
@@ -121,7 +138,15 @@ function ServiceOption({ value, selected, onClick }) {
   );
 }
 
-function Field({ label, name, value, onChange, placeholder, type = 'text', required = false }) {
+function Field({
+  label,
+  name,
+  value,
+  onChange,
+  placeholder,
+  type = 'text',
+  required = false,
+}) {
   return (
     <label className="contact-field">
       <span className="field-label">
@@ -188,7 +213,9 @@ export default function Contact() {
         };
       }
 
-      const withoutNotSure = current.filter((item) => item !== 'Not sure yet');
+      const withoutNotSure = current.filter(
+        (item) => item !== 'Not sure yet'
+      );
 
       return {
         ...previous,
@@ -229,7 +256,9 @@ export default function Contact() {
         form.contactMethod !== 'Email' &&
         !form.phone.trim()
       ) {
-        setError('Please provide a phone number for your preferred contact method.');
+        setError(
+          'Please provide a phone number for your preferred contact method.'
+        );
         return false;
       }
 
@@ -237,13 +266,17 @@ export default function Contact() {
         try {
           new URL(form.projectLink.trim());
         } catch {
-          setError('Please enter a valid website link, including https://.');
+          setError(
+            'Please enter a valid website link, including https://.'
+          );
           return false;
         }
       }
 
       if (!form.consent) {
-        setError('Please confirm that we may use your details to respond to your enquiry.');
+        setError(
+          'Please confirm that we may use your details to respond to your enquiry.'
+        );
         return false;
       }
     }
@@ -357,7 +390,11 @@ export default function Contact() {
             </div>
 
             <div className="success-actions">
-              <Link to="/" className="contact-primary-button">
+              <Link
+                to="/"
+                className="contact-primary-button"
+                onClick={scrollToTop}
+              >
                 Back to home <ArrowRight size={16} />
               </Link>
 
@@ -378,6 +415,23 @@ export default function Contact() {
   return (
     <main className="contact-page">
       <div className="contact-shell">
+
+        {/* BACK TO HOME */}
+
+        <div className="contact-home-navigation">
+          <Link
+            to="/"
+            className="contact-home-button"
+            onClick={scrollToTop}
+            aria-label="Return to the home page"
+          >
+            <ArrowLeft size={16} />
+            <span>Back to home</span>
+          </Link>
+        </div>
+
+        {/* CONTACT INTRODUCTION */}
+
         <header className="contact-heading">
           <div className="contact-eyebrow">
             <span className="eyebrow-dot" />
@@ -397,9 +451,13 @@ export default function Contact() {
 
           <div className="contact-heading-note">
             <Sparkles size={15} />
-            <span>Every good project starts with a conversation.</span>
+            <span>
+              Every good project starts with a conversation.
+            </span>
           </div>
         </header>
+
+        {/* CONTACT FORM */}
 
         <section className="contact-form-panel">
           <div className="contact-form-top">
@@ -408,7 +466,10 @@ export default function Contact() {
               <h2>{steps[currentStep]}</h2>
             </div>
 
-            <div className="step-counter" aria-label={`Step ${currentStep + 1} of 3`}>
+            <div
+              className="step-counter"
+              aria-label={`Step ${currentStep + 1} of 3`}
+            >
               <span>{String(currentStep + 1).padStart(2, '0')}</span>
               <span className="step-divider">/</span>
               <span className="step-total">03</span>
@@ -420,16 +481,25 @@ export default function Contact() {
               <motion.div
                 key={currentStep}
                 className="contact-step-content"
-                initial={shouldReduceMotion ? false : { opacity: 0, x: 12 }}
+                initial={
+                  shouldReduceMotion ? false : { opacity: 0, x: 12 }
+                }
                 animate={{ opacity: 1, x: 0 }}
-                exit={shouldReduceMotion ? undefined : { opacity: 0, x: -12 }}
+                exit={
+                  shouldReduceMotion
+                    ? undefined
+                    : { opacity: 0, x: -12 }
+                }
                 transition={transition}
               >
                 {currentStep === 0 && (
                   <div className="step-section">
                     <div className="step-intro">
                       <h3>What brings you here?</h3>
-                      <p>Choose the starting point that feels closest to your situation.</p>
+                      <p>
+                        Choose the starting point that feels closest to your
+                        situation.
+                      </p>
                     </div>
 
                     <div className="starting-points-grid">
@@ -440,7 +510,9 @@ export default function Contact() {
                           title={option.title}
                           description={option.description}
                           selected={form.reason === option.value}
-                          onClick={() => updateForm('reason', option.value)}
+                          onClick={() =>
+                            updateForm('reason', option.value)
+                          }
                         />
                       ))}
                     </div>
@@ -451,7 +523,10 @@ export default function Contact() {
                   <div className="step-section">
                     <div className="step-intro">
                       <h3>Where could we help?</h3>
-                      <p>Select as many areas as you need. You can always refine things later.</p>
+                      <p>
+                        Select as many areas as you need. You can always
+                        refine things later.
+                      </p>
                     </div>
 
                     <div className="services-grid">
@@ -467,7 +542,8 @@ export default function Contact() {
 
                     <label className="contact-field description-field">
                       <span className="field-label">
-                        A little more context <span className="optional-label">OPTIONAL</span>
+                        A little more context
+                        <span className="optional-label">OPTIONAL</span>
                       </span>
 
                       <textarea
@@ -485,7 +561,10 @@ export default function Contact() {
                   <div className="step-section">
                     <div className="step-intro">
                       <h3>Let's make the connection.</h3>
-                      <p>Just a few details so we know who we're speaking with.</p>
+                      <p>
+                        Just a few details so we know who we're speaking
+                        with.
+                      </p>
                     </div>
 
                     <div className="contact-fields-grid">
@@ -534,13 +613,17 @@ export default function Contact() {
                       />
 
                       <label className="contact-field">
-                        <span className="field-label">When are you looking to start?</span>
+                        <span className="field-label">
+                          When are you looking to start?
+                        </span>
+
                         <select
                           name="timeline"
                           value={form.timeline}
                           onChange={handleInputChange}
                         >
                           <option value="">No fixed timeline</option>
+
                           {timelineOptions.map((option) => (
                             <option key={option} value={option}>
                               {option}
@@ -551,7 +634,9 @@ export default function Contact() {
                     </div>
 
                     <div className="contact-preference">
-                      <span className="field-label">How should we reach you?</span>
+                      <span className="field-label">
+                        How should we reach you?
+                      </span>
 
                       <div className="contact-method-options">
                         {['Email', 'WhatsApp', 'Phone'].map((method) => (
@@ -559,9 +644,13 @@ export default function Contact() {
                             key={method}
                             type="button"
                             className={`contact-method-option ${
-                              form.contactMethod === method ? 'selected' : ''
+                              form.contactMethod === method
+                                ? 'selected'
+                                : ''
                             }`}
-                            onClick={() => updateForm('contactMethod', method)}
+                            onClick={() =>
+                              updateForm('contactMethod', method)
+                            }
                             aria-pressed={form.contactMethod === method}
                           >
                             {method}
@@ -573,16 +662,30 @@ export default function Contact() {
                     <div className="contact-summary">
                       <div className="summary-heading">
                         <span>YOUR STARTING POINT</span>
-                        <button type="button" onClick={() => setCurrentStep(0)}>
+
+                        <button
+                          type="button"
+                          onClick={() => setCurrentStep(0)}
+                        >
                           Edit
                         </button>
                       </div>
 
-                      <p>{startingPoints.find((item) => item.value === form.reason)?.title}</p>
+                      <p>
+                        {
+                          startingPoints.find(
+                            (item) => item.value === form.reason
+                          )?.title
+                        }
+                      </p>
 
                       <div className="summary-heading summary-services-heading">
                         <span>AREAS OF INTEREST</span>
-                        <button type="button" onClick={() => setCurrentStep(1)}>
+
+                        <button
+                          type="button"
+                          onClick={() => setCurrentStep(1)}
+                        >
                           Edit
                         </button>
                       </div>
@@ -603,8 +706,8 @@ export default function Contact() {
                       </span>
 
                       <span>
-                        I agree that Makhakhe & Co. may use my details to respond
-                        to this enquiry.
+                        I agree that Makhakhe & Co. may use my details to
+                        respond to this enquiry.
                       </span>
                     </label>
                   </div>
@@ -631,7 +734,8 @@ export default function Contact() {
                 </button>
               ) : (
                 <span className="form-footer-hint">
-                  <span className="required-mark">*</span> Required information
+                  <span className="required-mark">*</span>
+                  Required information
                 </span>
               )}
 
@@ -651,7 +755,10 @@ export default function Contact() {
                 >
                   {isSubmitting ? (
                     <>
-                      <LoaderCircle className="loading-icon" size={16} />
+                      <LoaderCircle
+                        className="loading-icon"
+                        size={16}
+                      />
                       Sending...
                     </>
                   ) : (

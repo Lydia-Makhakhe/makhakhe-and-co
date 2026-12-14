@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 
 import {
@@ -16,6 +17,58 @@ import {
 } from 'lucide-react';
 
 import './Services.css';
+
+const scrollToTop = () => {
+  requestAnimationFrame(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    });
+
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  });
+};
+
+const audiences = [
+  {
+    number: '01',
+    title: 'Hospitality & Events',
+    description:
+      'Digital experiences that help hospitality and event businesses present their offerings and connect with their audiences.',
+    examples: 'Hotels, venues, restaurants and event organisers',
+    icon: PartyPopper,
+    accent: 'hospitality',
+  },
+  {
+    number: '02',
+    title: 'Individuals & Hosts',
+    description:
+      'Thoughtful digital solutions for personal projects, independent professionals and people bringing new ideas to life.',
+    examples: 'Personal brands, portfolios and independent projects',
+    icon: Heart,
+    accent: 'individuals',
+  },
+  {
+    number: '03',
+    title: 'Business Owners & Entrepreneurs',
+    description:
+      'Practical technology that helps businesses establish their digital presence, improve processes and grow with confidence.',
+    examples: 'Startups, small businesses and growing ventures',
+    icon: Store,
+    accent: 'business',
+  },
+  {
+    number: '04',
+    title: 'Companies & Organisations',
+    description:
+      'Purposeful software, systems and digital strategy for organisations with more complex operational needs.',
+    examples: 'Established companies, institutions and teams',
+    icon: Building2,
+    accent: 'organisations',
+  },
+];
 
 const services = [
   {
@@ -92,45 +145,6 @@ const services = [
   },
 ];
 
-const audiences = [
-  {
-    number: '01',
-    title: 'Hospitality & Events',
-    description:
-      'Digital experiences that help hospitality and event businesses present their offerings and connect with their audiences.',
-    examples: 'Hotels, venues, restaurants and event organisers',
-    icon: PartyPopper,
-    accent: 'hospitality',
-  },
-  {
-    number: '02',
-    title: 'Individuals & Hosts',
-    description:
-      'Thoughtful digital solutions for personal projects, independent professionals and people bringing new ideas to life.',
-    examples: 'Personal brands, portfolios and independent projects',
-    icon: Heart,
-    accent: 'individuals',
-  },
-  {
-    number: '03',
-    title: 'Business Owners & Entrepreneurs',
-    description:
-      'Practical technology that helps businesses establish their digital presence, improve processes and grow with confidence.',
-    examples: 'Startups, small businesses and growing ventures',
-    icon: Store,
-    accent: 'business',
-  },
-  {
-    number: '04',
-    title: 'Companies & Organisations',
-    description:
-      'Purposeful software, systems and digital strategy for organisations with more complex operational needs.',
-    examples: 'Established companies, institutions and teams',
-    icon: Building2,
-    accent: 'organisations',
-  },
-];
-
 function Services() {
   const [activeService, setActiveService] = useState(0);
 
@@ -145,6 +159,7 @@ function Services() {
       </div>
 
       <div className="services-container">
+
         {/* SECTION INTRODUCTION */}
 
         <motion.header
@@ -152,7 +167,10 @@ function Services() {
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          transition={{
+            duration: 0.65,
+            ease: [0.22, 1, 0.36, 1],
+          }}
         >
           <div className="services-eyebrow">
             <span className="services-eyebrow-line" />
@@ -200,8 +218,6 @@ function Services() {
             ease: [0.22, 1, 0.36, 1],
           }}
         >
-          {/* SERVICE SELECTOR */}
-
           <div className="service-selector">
             <div className="service-selector-heading">
               <span className="service-selector-label">
@@ -268,8 +284,6 @@ function Services() {
             </div>
           </div>
 
-          {/* SERVICE INFORMATION */}
-
           <div
             className="service-display"
             id="service-display"
@@ -283,7 +297,10 @@ function Services() {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.28, ease: 'easeOut' }}
+                transition={{
+                  duration: 0.28,
+                  ease: 'easeOut',
+                }}
               >
                 <div className="service-display-top">
                   <span className="service-display-category">
@@ -297,7 +314,10 @@ function Services() {
 
                 <div className="service-display-title-row">
                   <div className="service-display-icon">
-                    <SelectedIcon size={25} strokeWidth={1.5} />
+                    <SelectedIcon
+                      size={25}
+                      strokeWidth={1.5}
+                    />
                   </div>
 
                   <h3>{selectedService.title}</h3>
@@ -341,19 +361,29 @@ function Services() {
                     ))}
                   </div>
 
-                  <a className="service-display-cta" href="#contact">
+                  <Link
+                    className="service-display-cta"
+                    to="/contact"
+                    onClick={scrollToTop}
+                  >
                     <span>Discuss a project</span>
                     <ArrowUpRight size={16} />
-                  </a>
+                  </Link>
                 </div>
               </motion.div>
             </AnimatePresence>
 
-            <span className="service-display-watermark" aria-hidden="true">
+            <span
+              className="service-display-watermark"
+              aria-hidden="true"
+            >
               {selectedService.number}
             </span>
 
-            <div className="service-display-decoration" aria-hidden="true">
+            <div
+              className="service-display-decoration"
+              aria-hidden="true"
+            >
               <span />
               <span />
               <span />
@@ -369,7 +399,10 @@ function Services() {
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          transition={{
+            duration: 0.65,
+            ease: [0.22, 1, 0.36, 1],
+          }}
         >
           <div className="audience-heading">
             <div className="audience-heading-main">
@@ -461,10 +494,13 @@ function Services() {
               </p>
             </div>
 
-            <a href="#contact">
+            <Link
+              to="/contact"
+              onClick={scrollToTop}
+            >
               <span>Start a conversation</span>
               <ArrowUpRight size={17} />
-            </a>
+            </Link>
           </div>
         </motion.section>
       </div>

@@ -9,6 +9,10 @@ import {
 
 import './FeaturedWork.css';
 
+/* =========================================
+   FEATURED PROJECTS
+========================================= */
+
 const featuredProjects = [
   {
     number: '01',
@@ -17,7 +21,7 @@ const featuredProjects = [
     client: 'Hair Happens / Kate Collections',
     description:
       'A bespoke digital identity bringing together personal branding, two entrepreneurial ventures and contact details in one elegant experience.',
-    image: '/images/projects/db-card.png',
+    image: '/images/projects/db-card.jpg',
     imageAlt:
       'Digital business card designed for Hair Happens and Kate Collections',
     visualClass: 'digital-card',
@@ -53,7 +57,25 @@ const featuredProjects = [
     url: 'https://makhakhe-electrics.netlify.app/',
     action: 'Explore project',
   },
+  {
+    number: '04',
+    category: 'MARKETPLACE WEB DEVELOPMENT',
+    title: 'Mmaraka.LS',
+    client: 'Basotho digital marketplace',
+    description:
+      'A modern digital marketplace connecting Basotho buyers and sellers, creating a central space to discover products, explore local businesses and support commerce in Lesotho.',
+    image: '/images/projects/mmaraka-ls.jpg',
+    imageAlt: 'Mmaraka.LS digital marketplace website preview',
+    visualClass: 'mmaraka-ls',
+    status: 'LIVE PROJECT',
+    url: 'https://mmaraka-ls.netlify.app/',
+    action: 'Explore project',
+  },
 ];
+
+/* =========================================
+   PROJECT CARD
+========================================= */
 
 function ProjectCard({ project }) {
   return (
@@ -98,7 +120,10 @@ function ProjectCard({ project }) {
           </div>
 
           <span className="featured-project-visual-action">
-            <ArrowUpRight size={19} strokeWidth={1.6} />
+            <ArrowUpRight
+              size={19}
+              strokeWidth={1.6}
+            />
           </span>
 
           <span className="featured-project-visual-caption">
@@ -148,10 +173,17 @@ function ProjectCard({ project }) {
   );
 }
 
+/* =========================================
+   FEATURED WORK SECTION
+========================================= */
+
 function FeaturedWork() {
   const location = useLocation();
 
-  // Scroll to the work section when navigating to /#work.
+  /* =========================================
+     SECTION HASH NAVIGATION
+  ========================================= */
+
   useEffect(() => {
     if (
       location.pathname !== '/' ||
@@ -170,7 +202,10 @@ function FeaturedWork() {
     return () => window.cancelAnimationFrame(frame);
   }, [location.pathname, location.hash]);
 
-  // Reveal project elements as they enter the viewport.
+  /* =========================================
+     SCROLL REVEAL ANIMATION
+  ========================================= */
+
   useEffect(() => {
     const section = document.getElementById('work');
 
@@ -213,6 +248,10 @@ function FeaturedWork() {
     };
   }, []);
 
+  /* =========================================
+     RENDER
+  ========================================= */
+
   return (
     <section
       className="featured-work-section"
@@ -251,6 +290,7 @@ function FeaturedWork() {
 
             <div className="featured-work-heading-mark">
               <Sparkles size={17} strokeWidth={1.4} />
+
               <span>
                 DESIGNED WITH INTENTION. BUILT WITH PURPOSE.
               </span>
@@ -304,6 +344,13 @@ function FeaturedWork() {
           <Link
             to="/contact"
             className="featured-work-contact-link"
+            onClick={() => {
+              window.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: 'instant',
+              });
+            }}
           >
             <span>Start a project</span>
             <ArrowUpRight size={17} />

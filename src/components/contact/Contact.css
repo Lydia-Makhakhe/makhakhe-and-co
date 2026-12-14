@@ -45,7 +45,81 @@
   display: grid;
   grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr);
   align-items: start;
-  gap: clamp(48px, 7vw, 105px);
+  column-gap: clamp(48px, 7vw, 105px);
+  row-gap: clamp(20px, 2.4vw, 30px);
+}
+
+/* =========================================
+   BACK TO HOME NAVIGATION
+========================================= */
+
+.contact-home-navigation {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.contact-home-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.contact-home-button svg {
+  transition: transform 180ms ease;
+}
+
+.contact-home-button:hover {
+  color: var(--color-text);
+  border-color: var(--color-champagne);
+  background: var(--color-hero-glow-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px var(--color-shadow);
+}
+
+.contact-home-button:hover svg {
+  transform: translateX(-3px);
+}
+
+.contact-home-button:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 4px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .contact-home-navigation {
+    margin: 0;
+  }
+
+  .contact-home-button {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
 }
 
 /* =========================================
